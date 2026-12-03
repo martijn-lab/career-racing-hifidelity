@@ -1,0 +1,208 @@
+/* =====================================================================
+   STORY DATA — edit this file to change videos, text, scores and jobs.
+   No coding knowledge needed beyond keeping the commas and quotes intact.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   FIELDS — shown on the first screen. Set `available: true` to unlock.
+   --------------------------------------------------------------------- */
+const FIELDS = [
+  { id: "photography", name: "Photography", icon: "📷", available: true,
+    tagline: "Capture the speed, the people and the story of race day." },
+  { id: "marketing", name: "Marketing", icon: "📈", available: false,
+    tagline: "Coming soon" },
+  { id: "pr", name: "PR", icon: "🎙️", available: false,
+    tagline: "Coming soon" },
+  { id: "events", name: "Event Management", icon: "🏁", available: false,
+    tagline: "Coming soon" },
+];
+
+/* ---------------------------------------------------------------------
+   TRAITS — the personality dimensions that choices add points to.
+   --------------------------------------------------------------------- */
+const TRAITS = {
+  people:       { label: "People & Storytelling" },
+  action:       { label: "Action & Speed" },
+  technical:    { label: "Technical Skill" },
+  professional: { label: "Client Focus" },
+  creative:     { label: "Creativity & Initiative" },
+};
+
+/* ---------------------------------------------------------------------
+   PHOTOGRAPHY ADVENTURE
+   Each scene:
+     id       – unique key (matches the codes on the flowchart)
+     code     – label from the flowchart (shown small in the corner)
+     video    – path to the video file (put files in /videos)
+     prompt   – the question shown when the video ends (optional)
+     choices  – buttons; each has `next`, `points` and `traits`
+     next     – where to go automatically if there are no choices
+     ending   – marks an end scene (see ENDINGS below)
+   --------------------------------------------------------------------- */
+const PHOTOGRAPHY = {
+  start: "1",
+  scenes: {
+    "1": {
+      code: "1", title: "Intro",
+      video: "videos/1-intro.mp4",
+      prompt: "It's race day. Where do you go first?",
+      choices: [
+        { label: "Head to the paddock", next: "2A", points: 10, traits: { people: 2 } },
+        { label: "Go along the track",  next: "2B", points: 10, traits: { action: 2 } },
+      ],
+    },
+
+    // 2A and 2B end with the same question (3 – camera settings)
+    "2A": {
+      code: "2A", title: "The Paddock",
+      video: "videos/2A-paddock.mp4",
+      next: "3",
+    },
+    "2B": {
+      code: "2B", title: "Along the Track",
+      video: "videos/2B-along-the-track.mp4",
+      next: "3",
+    },
+
+    "3": {
+      code: "3", title: "Camera Settings",
+      video: null, // question only (asked at the end of 2A / 2B). Add a file here if you film one.
+      prompt: "Your shots aren't coming out right. Which setting do you change?",
+      choices: [
+        { label: "Change the ISO",           next: "4A", points: 5,  traits: { technical: 1 } },
+        { label: "Change the shutter speed", next: "4B", points: 15, traits: { technical: 3 } },
+      ],
+    },
+
+    "4A": { code: "4A", title: "Changing the ISO",  video: "videos/4A-change-iso.mp4",           next: "5" },
+    "4B": { code: "4B", title: "Changing the Shutter Speed", video: "videos/4B-change-shutter-speed.mp4", next: "5" },
+
+    "5": {
+      code: "5", title: "Sponsor Shot Request",
+      video: "videos/5-sponsor-shot-request.mp4",
+      checkpoint: true, // the 6A1 ending sends players back here
+      prompt: "A sponsor asks you for a specific shot. What happens?",
+      choices: [
+        { label: "Get distracted by the action", next: "6A", points: 0,  traits: { action: 1 } },
+        { label: "Try, but miss the shot",       next: "6B", points: 5,  traits: { professional: 1 } },
+        { label: "Nail the sponsor shot",        next: "6C", points: 20, traits: { professional: 3 } },
+      ],
+    },
+
+    // 6A – distracted → checkpoint ending → back to 5
+    "6A": {
+      code: "6A", title: "Distracted",
+      video: "videos/6A-distracted.mp4",
+      next: "6A1",
+    },
+    "6A1": {
+      code: "6A1", title: "Checkpoint",
+      ending: "checkpoint",
+    },
+
+    // 6B – missed the shot → split 1
+    "6B": {
+      code: "6B", title: "Missing the Shot",
+      video: "videos/6B-missing-shot.mp4",
+      next: "6B1",
+    },
+    "6B1": {
+      code: "6B1", title: "Split 1: Missed Sponsor Shot",
+      video: null,
+      prompt: "You missed the sponsor shot. What do you do now?",
+      choices: [
+        { label: "Call it a day and go home",          next: "6B1A", points: 0,  traits: {} },
+        { label: "Stay and look for a spontaneous photo", next: "6B1B", points: 15, traits: { creative: 3 } },
+      ],
+    },
+    "6B1A": { code: "6B1A", title: "Going Home",  video: "videos/6B1A-go-home.mp4", next: "7A" },
+    "6B1B": { code: "6B1B", title: "Staying + Spontaneous Photo", video: "videos/6B1B-staying-spontaneous-photo.mp4", next: "7B" },
+
+    // 6C – got the shot → split 2
+    "6C": {
+      code: "6C", title: "Getting the Shot",
+      video: "videos/6C-get-shot.mp4",
+      next: "6C1",
+    },
+    "6C1": {
+      code: "6C1", title: "Split 2",
+      video: null,
+      prompt: "You got the sponsor shot. The race is over — what next?",
+      choices: [
+        { label: "Stay and look for a spontaneous photo", next: "6C1A", points: 20, traits: { creative: 3, people: 1 } },
+        { label: "Head home after the race",              next: "6C1B", points: 5,  traits: {} },
+      ],
+    },
+    "6C1A": { code: "6C1A", title: "Staying + Spontaneous Photo", video: "videos/6C1A-staying-spontaneous-photo.mp4", next: "7B" },
+    "6C1B": { code: "6C1B", title: "Home After the Race", video: "videos/6C1B-home-after-race.mp4", next: "7C" },
+
+    // Endings (videos filmed at the exit / in the paddock)
+    "7A": { code: "7A", title: "Ending: Failed",        video: "videos/7A-end-failed.mp4", ending: "failed" },
+    "7B": { code: "7B", title: "Outro: Perfect / Great", video: "videos/7B-outro-great.mp4", ending: "great" },
+    "7C": { code: "7C", title: "Ending: Mid",           video: "videos/7C-end-mid.mp4",    ending: "mid" },
+  },
+};
+
+/* ---------------------------------------------------------------------
+   ENDINGS — headline shown on the results page.
+   --------------------------------------------------------------------- */
+const ENDINGS = {
+  great:  { badge: "🏆 Podium finish", text: "You delivered for the client and still found the shot nobody else got. That's what teams hire for." },
+  mid:    { badge: "🏁 Points finish", text: "Solid work — you got what was asked. Staying a little longer could have made your day unforgettable." },
+  failed: { badge: "🚩 DNF",           text: "Not every race day goes to plan. The best photographers learn from the shots they miss." },
+  checkpoint: { badge: "⚠️ Checkpoint", text: "You got distracted and the moment passed. Let's go back to the sponsor request and try again." },
+};
+
+/* ---------------------------------------------------------------------
+   PERSONALITIES — the personality with the highest trait wins.
+   --------------------------------------------------------------------- */
+const PERSONALITIES = {
+  people: {
+    name: "The Storyteller",
+    text: "You're drawn to the people behind the sport — mechanics, drivers, team bosses. You'd thrive capturing the human side of motorsport for team media and documentaries.",
+    roles: ["Team / paddock photographer", "Behind-the-scenes content creator", "Documentary photographer"],
+  },
+  action: {
+    name: "The Action Hunter",
+    text: "You live for speed. Trackside, low to the ground, panning at 1/60s — you'd be at home shooting on-track action for agencies and series.",
+    roles: ["Trackside photographer", "Sports agency photographer", "Series media photographer"],
+  },
+  technical: {
+    name: "The Technician",
+    text: "You understand your gear inside out and solve problems fast. Technical precision makes you valuable in high-pressure, high-volume shoots.",
+    roles: ["Sports photographer", "Photo editor / retoucher", "Camera & imaging technician"],
+  },
+  professional: {
+    name: "The Brand Builder",
+    text: "You know who you're shooting for. Delivering on sponsor and client briefs makes you a natural fit for commercial and partnership photography.",
+    roles: ["Commercial / sponsor photographer", "Partnerships content producer", "Brand photographer"],
+  },
+  creative: {
+    name: "The Creative Eye",
+    text: "You stay when others leave and find the shot nobody planned. Your initiative and creativity make your portfolio stand out.",
+    roles: ["Freelance motorsport photographer", "Social media content creator", "Creative photographer"],
+  },
+};
+
+/* ---------------------------------------------------------------------
+   JOB LINKS — shown on the results page.
+   `traits` (optional) puts a link first for matching personalities.
+   Replace these search links with real, curated listings when available.
+   --------------------------------------------------------------------- */
+const JOBS = [
+  { title: "Motorsport photographer jobs", source: "LinkedIn",
+    url: "https://www.linkedin.com/jobs/search/?keywords=motorsport%20photographer",
+    traits: ["action", "creative"] },
+  { title: "Sports photographer vacancies", source: "Indeed NL",
+    url: "https://nl.indeed.com/jobs?q=sports+photographer",
+    traits: ["technical", "action"] },
+  { title: "Motorsport content creator jobs", source: "LinkedIn",
+    url: "https://www.linkedin.com/jobs/search/?keywords=motorsport%20content%20creator",
+    traits: ["people", "creative"] },
+  { title: "Commercial / brand photographer jobs", source: "LinkedIn",
+    url: "https://www.linkedin.com/jobs/search/?keywords=commercial%20photographer",
+    traits: ["professional"] },
+  { title: "Photo editor jobs", source: "Indeed NL",
+    url: "https://nl.indeed.com/jobs?q=photo+editor",
+    traits: ["technical"] },
+];

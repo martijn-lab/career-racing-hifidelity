@@ -1,0 +1,55 @@
+# Pit Lane Pathways — Motorsport Careers Adventure (Photography POC)
+
+A "choose your own adventure" web app built on real filmed video. Players pick a field
+(only **Photography** is unlocked), make choices across a race day, and receive a score,
+a personality profile and job links.
+
+## Run it
+
+No build step is needed. Serve the folder with any static server:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. It can be hosted on GitHub Pages, Netlify or any web host as-is.
+
+## Add your videos
+
+Put the video files in `videos/` using these names (or change the paths in `js/story.js`).
+Until a file is present, the app shows a placeholder card with a **Continue** button, so you can test the flow without videos.
+
+| Code | File | Plays after |
+|------|------|-------------|
+| 1    | `1-intro.mp4` | Start. Question: where to go first |
+| 2A   | `2A-paddock.mp4` | Ends with the camera settings question (3) |
+| 2B   | `2B-along-the-track.mp4` | Ends with the camera settings question (3) |
+| 4A   | `4A-change-iso.mp4` | → 5 |
+| 4B   | `4B-change-shutter-speed.mp4` | → 5 |
+| 5    | `5-sponsor-shot-request.mp4` | Question: sponsor shot (checkpoint) |
+| 6A   | `6A-distracted.mp4` | → 6A1 checkpoint, back to 5 |
+| 6B   | `6B-missing-shot.mp4` | → Split 1 question |
+| 6B1A | `6B1A-go-home.mp4` | → 7A |
+| 6B1B | `6B1B-staying-spontaneous-photo.mp4` | → 7B |
+| 6C   | `6C-get-shot.mp4` | → Split 2 question |
+| 6C1A | `6C1A-staying-spontaneous-photo.mp4` | → 7B |
+| 6C1B | `6C1B-home-after-race.mp4` | → 7C |
+| 7A   | `7A-end-failed.mp4` | Results (failed) |
+| 7B   | `7B-outro-great.mp4` | Results (perfect/great) |
+| 7C   | `7C-end-mid.mp4` | Results (mid) |
+
+Use MP4 (H.264 + AAC) so the videos play on every browser and phone. Keep each file small
+(720p, roughly 2–4 Mbps) so they load quickly on mobile data.
+
+## Editing content
+
+All story content lives in **`js/story.js`**:
+
+- `FIELDS`: the field cards. Set `available: true` to unlock Marketing, PR or Event Management later.
+- `PHOTOGRAPHY.scenes`: each scene's video, question text, choices, points and trait points.
+- `ENDINGS`: the headline for each ending.
+- `PERSONALITIES`: the profile shown for whichever trait scores highest.
+- `JOBS`: job links. These are currently job-board *searches*; swap in real listings.
+
+To add another field later, copy the `PHOTOGRAPHY` object (for example as `MARKETING`) and
+register it in `ADVENTURES` at the top of `js/app.js`.

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Pit Lane Pathways — Motorsport Careers Adventure</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- 1. FIELD CHOICE -->
+  <section id="screen-home" class="screen">
+    <header class="hero">
+      <div class="stripes"></div>
+      <p class="eyebrow">Motorsport careers</p>
+      <h1>Pit Lane<br /><span>Pathways</span></h1>
+      <p class="lead">Spend a race day behind the scenes. Make the calls, see what happens, and find out which role suits you.</p>
+    </header>
+    <h2 class="section-title">Choose your field</h2>
+    <div id="field-grid" class="field-grid"></div>
+  </section>
+
+  <!-- 2. ADVENTURE -->
+  <section id="screen-scene" class="screen">
+    <div class="scene-bar">
+      <button id="btn-exit" class="icon-btn" aria-label="Exit">✕</button>
+      <div class="scene-meta"><span id="scene-code" class="code"></span><span id="scene-title"></span></div>
+      <span id="score-pill" class="pill">0 pts</span>
+    </div>
+    <div class="stage">
+      <video id="video" playsinline controls preload="auto"></video>
+      <div id="video-placeholder" class="placeholder"></div>
+      <button id="skip-btn" class="skip" hidden>Skip ⏭</button>
+    </div>
+    <div id="choice-overlay" class="choice-panel"></div>
+  </section>
+
+  <!-- 6A1 CHECKPOINT -->
+  <section id="screen-checkpoint" class="screen center">
+    <div class="card narrow">
+      <div class="big-emoji">⚠️</div>
+      <h2>Checkpoint</h2>
+      <p id="checkpoint-text"></p>
+      <button id="btn-retry-checkpoint" class="btn primary">Back to the sponsor request</button>
+      <button id="btn-quit" class="btn ghost">Quit to menu</button>
+    </div>
+  </section>
+
+  <!-- 3. RESULTS -->
+  <section id="screen-results" class="screen">
+    <div class="results">
+      <div class="card result-head">
+        <div id="result-badge" class="badge"></div>
+        <p id="result-ending"></p>
+        <div class="score-line"><span id="result-score" class="score-num"></span> / <span id="result-max"></span> pts</div>
+        <div class="bar"><span id="result-bar"></span></div>
+        <small id="result-retries" class="muted"></small>
+      </div>
+
+      <div class="card">
+        <p class="eyebrow">Your photographer personality</p>
+        <h2 id="persona-name"></h2>
+        <p id="persona-text"></p>
+        <div id="trait-bars" class="traits"></div>
+        <h3>Roles that could suit you</h3>
+        <ul id="persona-roles" class="roles"></ul>
+      </div>
+
+      <div class="card">
+        <h3>Job listings to explore</h3>
+        <div id="job-list" class="jobs"></div>
+      </div>
+
+      <details class="card">
+        <summary>Your choices</summary>
+        <ol id="path-list" class="path"></ol>
+      </details>
+
+      <div class="actions">
+        <button id="btn-play-again" class="btn primary">Play again</button>
+        <button id="btn-home" class="btn ghost">Choose another field</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/story.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
