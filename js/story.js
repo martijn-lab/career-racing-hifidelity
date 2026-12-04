@@ -67,32 +67,35 @@ const PHOTOGRAPHY = {
     "3": {
       code: "3", title: "Camera Settings",
       video: null, // question only (asked at the end of 2A / 2B). Add a file here if you film one.
-      prompt: "Your shots aren't coming out right. Which setting do you change?",
+      prompt: "There are clouds forming, making everything darker and darker by the minute. Which setting do you change?",
       choices: [
         { label: "Change the ISO",           next: "4A", points: 5,  traits: { technical: 1 } },
         { label: "Change the shutter speed", next: "4B", points: 15, traits: { technical: 3 } },
+        { label: "Change the aperture",      next: "4C", points: 0,  traits: { technical: 0 } },
       ],
     },
 
-    "4A": { code: "4A", title: "Changing the ISO",  video: "videos/4A-change-iso.mp4",           next: "5" },
-    "4B": { code: "4B", title: "Changing the Shutter Speed", video: "videos/4B-change-shutter-speed.mp4", next: "5" },
+    "4A": { code: "4A", title: "Changing the ISO",  video: "videos/4A-change-iso.mp4",                      next: "5" },
+    "4B": { code: "4B", title: "Changing the Shutter Speed", video: "videos/4B-change-shutter-speed.mp4",   next: "5" },
+    "4C": { code: "4C", title: "Changing the Aperture", video: "videos/4C-change-aperture.mp4",             next: "5" },
+     
 
     "5": {
       code: "5", title: "Sponsor Shot Request",
       video: "videos/5-sponsor-shot-request.mp4",
       checkpoint: true, // the 6A1 ending sends players back here
-      prompt: "A sponsor asks you for a specific shot. What happens?",
+      prompt: "A sponsor has asked you for a high quality shot of their driver, but you hear some nearby commotion. Where do you go?",
       choices: [
-        { label: "Get distracted by the action", next: "6A", points: 0,  traits: { action: 1 } },
-        { label: "Try, but miss the shot",       next: "6B", points: 5,  traits: { professional: 1 } },
-        { label: "Nail the sponsor shot",        next: "6C", points: 20, traits: { professional: 3 } },
+        { label: "Keep exploring the track and see if an opportunity presents itself",       next: "6A", points: 0,  traits: { professional: 0 } },
+        { label: "Observe the nearby commotion",                                             next: "6B", points: 5,  traits: { professional: 1 } },
+        { label: "Stay focused and head to the garage",                                      next: "6C", points: 20, traits: { professional: 3 } },
       ],
     },
 
-    // 6A – distracted → checkpoint ending → back to 5
+    // 6A – explored too much → checkpoint ending → back to 5
     "6A": {
-      code: "6A", title: "Distracted",
-      video: "videos/6A-distracted.mp4",
+      code: "6A", title: "Explore",
+      video: "videos/6A-explore.mp4",
       next: "6A1",
     },
     "6A1": {
@@ -100,19 +103,19 @@ const PHOTOGRAPHY = {
       ending: "checkpoint",
     },
 
-    // 6B – missed the shot → split 1
+    // 6B – observing commotion → split 1
     "6B": {
-      code: "6B", title: "Missing the Shot",
-      video: "videos/6B-missing-shot.mp4",
+      code: "6B", title: "Observing commotion",
+      video: "videos/6B-observing-commotion.mp4",
       next: "6B1",
     },
     "6B1": {
-      code: "6B1", title: "Split 1: Missed Sponsor Shot",
+      code: "6B1", title: "Split 1: Commotion Shot",
       video: null,
-      prompt: "You missed the sponsor shot. What do you do now?",
+      prompt: "You missed the sponsor shot but got a good shot of the crash. What do you do now?",
       choices: [
-        { label: "Call it a day and go home",          next: "6B1A", points: 0,  traits: {} },
-        { label: "Stay and look for a spontaneous photo", next: "6B1B", points: 15, traits: { creative: 3 } },
+        { label: "Call it a day, go home, and perfect the edits",          next: "6B1A", points: 5,  traits: { technical: 1 } },
+        { label: "Stay and look for a spontaneous photo",                  next: "6B1B", points: 15, traits: { creative: 3 } },
       ],
     },
     "6B1A": { code: "6B1A", title: "Going Home",  video: "videos/6B1A-go-home.mp4", next: "7A" },
@@ -120,26 +123,26 @@ const PHOTOGRAPHY = {
 
     // 6C – got the shot → split 2
     "6C": {
-      code: "6C", title: "Getting the Shot",
+      code: "6C", title: "Getting the shot",
       video: "videos/6C-get-shot.mp4",
       next: "6C1",
     },
     "6C1": {
       code: "6C1", title: "Split 2",
       video: null,
-      prompt: "You got the sponsor shot. The race is over — what next?",
+      prompt: "You got the sponsor shot. The race is over, what next?",
       choices: [
-        { label: "Stay and look for a spontaneous photo", next: "6C1A", points: 20, traits: { creative: 3, people: 1 } },
-        { label: "Head home after the race",              next: "6C1B", points: 5,  traits: {} },
+        { label: "Stay and look for a spontaneous photo",                      next: "6C1A", points: 15, traits: { creative: 3, people: 1 } },
+        { label: "Call it a day, go home, and perfect the edits",              next: "6C1B", points: 5,  traits: { technical: 1} },
       ],
     },
     "6C1A": { code: "6C1A", title: "Staying + Spontaneous Photo", video: "videos/6C1A-staying-spontaneous-photo.mp4", next: "7B" },
     "6C1B": { code: "6C1B", title: "Home After the Race", video: "videos/6C1B-home-after-race.mp4", next: "7C" },
 
     // Endings (videos filmed at the exit / in the paddock)
-    "7A": { code: "7A", title: "Ending: Failed",        video: "videos/7A-end-failed.mp4", ending: "failed" },
+    "7A": { code: "7A", title: "Ending: Failed",         video: "videos/7A-end-failed.mp4", ending: "failed" },
     "7B": { code: "7B", title: "Outro: Perfect / Great", video: "videos/7B-outro-great.mp4", ending: "great" },
-    "7C": { code: "7C", title: "Ending: Mid",           video: "videos/7C-end-mid.mp4",    ending: "mid" },
+    "7C": { code: "7C", title: "Ending: Mid",            video: "videos/7C-end-mid.mp4",    ending: "mid" },
   },
 };
 
