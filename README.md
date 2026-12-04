@@ -33,11 +33,12 @@ Until a file is present, the app shows a placeholder card with a **Continue** bu
 | 6B1A | `6B1A-go-home.mp4` | → 7A |
 | 6B1B | `6B1B-staying-spontaneous-photo.mp4` | → 7B |
 | 6C   | `6C-get-shot.mp4` | → Split 2 question |
-| 6C1A | `6C1A-staying-spontaneous-photo.mp4` | → 7B |
+| 6C1A | `6C1A-staying-spontaneous-photo.mp4` | → 7D |
 | 6C1B | `6C1B-home-after-race.mp4` | → 7C |
-| 7A   | `7A-end-failed.mp4` | Results (failed) |
-| 7B   | `7B-outro-great.mp4` | Results (perfect/great) |
-| 7C   | `7C-end-mid.mp4` | Results (mid) |
+| 7A   | `7A-no-shot-went-home.mp4` | Results: no driver shot, went home |
+| 7B   | `7B-no-shot-stayed.mp4` | Results: no driver shot, stayed for a spontaneous shot |
+| 7C   | `7C-shot-went-home.mp4` | Results: driver shot, went home |
+| 7D   | `7D-shot-stayed.mp4` | Results: driver shot, stayed after too |
 
 Use MP4 (H.264 + AAC) so the videos play on every browser and phone. Keep each file small
 (720p, roughly 2–4 Mbps) so they load quickly on mobile data.

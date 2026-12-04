@@ -136,13 +136,14 @@ const PHOTOGRAPHY = {
         { label: "Call it a day, go home, and perfect the edits",              next: "6C1B", points: 5,  traits: { technical: 1} },
       ],
     },
-    "6C1A": { code: "6C1A", title: "Staying + Spontaneous Photo", video: "videos/6C1A-staying-spontaneous-photo.mp4", next: "7B" },
+    "6C1A": { code: "6C1A", title: "Staying + Spontaneous Photo", video: "videos/6C1A-staying-spontaneous-photo.mp4", next: "7D" },
     "6C1B": { code: "6C1B", title: "Home After the Race", video: "videos/6C1B-home-after-race.mp4", next: "7C" },
 
-    // Endings (videos filmed at the exit / in the paddock)
-    "7A": { code: "7A", title: "Ending: Failed",         video: "videos/7A-end-failed.mp4", ending: "failed" },
-    "7B": { code: "7B", title: "Outro: Perfect / Great", video: "videos/7B-outro-great.mp4", ending: "great" },
-    "7C": { code: "7C", title: "Ending: Mid",            video: "videos/7C-end-mid.mp4",    ending: "mid" },
+    // Endings — one for each combination of "got the driver shot?" and "stayed after?"
+    "7A": { code: "7A", title: "Ending: No Driver Shot, Went Home",   video: "videos/7A-no-shot-went-home.mp4", ending: "noShotHome" },
+    "7B": { code: "7B", title: "Ending: No Driver Shot, Stayed",      video: "videos/7B-no-shot-stayed.mp4",    ending: "noShotStayed" },
+    "7C": { code: "7C", title: "Ending: Driver Shot, Went Home",      video: "videos/7C-shot-went-home.mp4",    ending: "shotHome" },
+    "7D": { code: "7D", title: "Ending: Driver Shot, Stayed After",   video: "videos/7D-shot-stayed.mp4",       ending: "shotStayed" },
   },
 };
 
@@ -150,9 +151,14 @@ const PHOTOGRAPHY = {
    ENDINGS — headline shown on the results page.
    --------------------------------------------------------------------- */
 const ENDINGS = {
-  great:  { badge: "🏆 Podium finish", text: "You delivered for the client and still found the shot nobody else got. That's what teams hire for." },
-  mid:    { badge: "🏁 Points finish", text: "Solid work — you got what was asked. Staying a little longer could have made your day unforgettable." },
-  failed: { badge: "🚩 DNF",           text: "Not every race day goes to plan. The best photographers learn from the shots they miss." },
+  // 7A – no driver shot, went home
+  noShotHome:   { badge: "🚩 DNF",             text: "No sponsor shot and an early exit. Not every race day goes to plan. The best photographers learn from the shots they miss." },
+  // 7B – no driver shot, stayed for a spontaneous shot
+  noShotStayed: { badge: "🔁 Recovery drive",  text: "You missed the sponsor's shot, but you didn't give up. Staying on found you something nobody else captured." },
+  // 7C – driver shot, went home
+  shotHome:     { badge: "🏁 Points finish",   text: "Solid work: you delivered what the sponsor asked for. Staying a little longer could have made your day unforgettable." },
+  // 7D – driver shot, stayed after too
+  shotStayed:   { badge: "🏆 Podium finish",   text: "You delivered for the sponsor and still found the shot nobody else got. That's what teams hire for." },
   checkpoint: { badge: "⚠️ Checkpoint", text: "You wandered off exploring the track and the sponsor's moment passed without you. Let's go back to the sponsor request and try again." },
 };
 
