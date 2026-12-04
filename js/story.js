@@ -153,7 +153,7 @@ const ENDINGS = {
   great:  { badge: "🏆 Podium finish", text: "You delivered for the client and still found the shot nobody else got. That's what teams hire for." },
   mid:    { badge: "🏁 Points finish", text: "Solid work — you got what was asked. Staying a little longer could have made your day unforgettable." },
   failed: { badge: "🚩 DNF",           text: "Not every race day goes to plan. The best photographers learn from the shots they miss." },
-  checkpoint: { badge: "⚠️ Checkpoint", text: "You got distracted and the moment passed. Let's go back to the sponsor request and try again." },
+  checkpoint: { badge: "⚠️ Checkpoint", text: "You wandered off exploring the track and the sponsor's moment passed without you. Let's go back to the sponsor request and try again." },
 };
 
 /* ---------------------------------------------------------------------
