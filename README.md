@@ -55,3 +55,10 @@ All story content lives in **`js/story.js`**:
 
 To add another field later, copy the `PHOTOGRAPHY` object (for example as `MARKETING`) and
 register it in `ADVENTURES` at the top of `js/app.js`.
+
+## Browser caching
+
+`index.html` loads the CSS and JS with a version number (`styles.css?v=3`). When you change
+`css/styles.css`, `js/story.js` or `js/app.js`, raise that number in `index.html` so browsers
+load the new file. If a page ever looks unstyled or out of date, hard-refresh with
+**Cmd + Shift + R** (Mac) or **Ctrl + F5** (Windows).
