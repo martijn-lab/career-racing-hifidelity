@@ -5,17 +5,27 @@
 
 /* ---------------------------------------------------------------------
    FIELDS — shown on the first screen. Set `available: true` to unlock.
+   images – background shown while hovering over this career.
+            One image = a still background, two or more = a slideshow.
+            Put the files in /images. Missing files are simply skipped.
    --------------------------------------------------------------------- */
 const FIELDS = [
   { id: "photography", name: "Photography", icon: "📷", available: true,
-    tagline: "Capture the speed, the people and the story of race day." },
+    tagline: "Capture the speed, the people and the story of race day.",
+    images: ["images/photography-1.jpg", "images/photography-2.jpg", "images/photography-3.jpg"] },
   { id: "marketing", name: "Marketing", icon: "📈", available: false,
-    tagline: "Coming soon" },
+    tagline: "Coming soon",
+    images: ["images/marketing-1.jpg"] },
   { id: "pr", name: "PR", icon: "🎙️", available: false,
-    tagline: "Coming soon" },
+    tagline: "Coming soon",
+    images: ["images/pr-1.jpg"] },
   { id: "events", name: "Event Management", icon: "🏁", available: false,
-    tagline: "Coming soon" },
+    tagline: "Coming soon",
+    images: ["images/events-1.jpg"] },
 ];
+
+// Seconds each slideshow image stays on screen
+const SLIDESHOW_SECONDS = 3;
 
 /* ---------------------------------------------------------------------
    TRAITS — the personality dimensions that choices add points to.

@@ -43,6 +43,24 @@ Until a file is present, the app shows a placeholder card with a **Continue** bu
 Use MP4 (H.264 + AAC) so the videos play on every browser and phone. Keep each file small
 (720p, roughly 2–4 Mbps) so they load quickly on mobile data.
 
+## Add hover backgrounds (selection screen)
+
+Hovering over a career on the first screen shows a background image behind the lanes.
+Put images in `images/` with these names, or change the list for each career under
+`FIELDS` in `js/story.js`:
+
+| Career | Files |
+|--------|-------|
+| Photography | `photography-1.jpg`, `photography-2.jpg`, `photography-3.jpg` (slideshow) |
+| Marketing | `marketing-1.jpg` |
+| PR | `pr-1.jpg` |
+| Event Management | `events-1.jpg` |
+
+One image gives a still background; two or more play as a slideshow (change the timing with
+`SLIDESHOW_SECONDS`). Missing files are skipped. Landscape images of about 1920×1080 work best;
+keep each under about 500 KB so the page loads quickly. This is a hover effect, so it shows on
+computers and not on phones.
+
 ## Editing content
 
 All story content lives in **`js/story.js`**:
@@ -58,7 +76,7 @@ register it in `ADVENTURES` at the top of `js/app.js`.
 
 ## Browser caching
 
-`index.html` loads the CSS and JS with a version number (`styles.css?v=3`). When you change
+`index.html` loads the CSS and JS with a version number (for example `styles.css?v=4`). When you change
 `css/styles.css`, `js/story.js` or `js/app.js`, raise that number in `index.html` so browsers
 load the new file. If a page ever looks unstyled or out of date, hard-refresh with
 **Cmd + Shift + R** (Mac) or **Ctrl + F5** (Windows).

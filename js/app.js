@@ -41,27 +41,84 @@
   /* ---------- home ---------- */
   const LOCK_ICON = `<svg class="lane-lock" viewBox="0 0 24 30" aria-hidden="true"><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="2" y="12" width="20" height="17" rx="2" fill="currentColor"/><circle cx="12" cy="19" r="2.2" fill="var(--bg)"/><rect x="11" y="19" width="2" height="5" fill="var(--bg)"/></svg>`;
 
+  /* ---------- hover backgrounds / slideshow ---------- */
+  const bgLayers = [$("#home-bg-a"), $("#home-bg-b")];
+  let bgFront = 0, bgTimer = null, bgField = null;
+  const loadedImages = {}; // field id -> list of image paths that actually loaded
+
+  function preloadImages() {
+    FIELDS.forEach((f) => {
+      loadedImages[f.id] = [];
+      (f.images || []).forEach((src) => {
+        const img = new Image();
+        img.onload = () => {
+          // keep the order from story.js
+          loadedImages[f.id].push(src);
+          loadedImages[f.id].sort((x, y) => f.images.indexOf(x) - f.images.indexOf(y));
+        };
+        img.src = src;
+      });
+    });
+  }
+
+  function showBg(src) {
+    const next = 1 - bgFront;
+    bgLayers[next].style.backgroundImage = `url("${src}")`;
+    bgLayers[next].classList.add("visible");
+    bgLayers[bgFront].classList.remove("visible");
+    bgFront = next;
+  }
+
+  function startBackground(fieldId) {
+    if (bgField === fieldId) return;
+    stopBackground();
+    const imgs = loadedImages[fieldId] || [];
+    if (!imgs.length) return;
+    bgField = fieldId;
+    let i = 0;
+    showBg(imgs[0]);
+    screens.home.classList.add("has-bg");
+    if (imgs.length > 1) {
+      bgTimer = setInterval(() => { i = (i + 1) % imgs.length; showBg(imgs[i]); }, SLIDESHOW_SECONDS * 1000);
+    }
+  }
+
+  function stopBackground() {
+    clearInterval(bgTimer);
+    bgTimer = null;
+    bgField = null;
+    bgLayers.forEach((l) => l.classList.remove("visible"));
+    screens.home.classList.remove("has-bg");
+  }
+
   function renderHome() {
     const grid = $("#field-grid");
     grid.innerHTML = "";
+    stopBackground();
     FIELDS.forEach((f) => {
       const btn = document.createElement("button");
       btn.className = "lane" + (f.available ? " open" : " locked");
       btn.setAttribute("role", "listitem");
-      btn.disabled = !f.available;
+      // aria-disabled (not disabled) so locked lanes still react to hover
+      if (!f.available) btn.setAttribute("aria-disabled", "true");
       btn.setAttribute("aria-label", f.available ? `Start ${f.name}` : `${f.name} (locked, coming soon)`);
       btn.innerHTML = `
         <span class="lane-inner">
           <span class="lane-name">${f.name}</span>
           ${f.available ? `<span class="lane-go">Start &rarr;</span>` : LOCK_ICON}
         </span>`;
-      if (f.available) btn.addEventListener("click", () => start(f.id));
+      btn.addEventListener("click", () => { if (f.available) start(f.id); });
+      btn.addEventListener("mouseenter", () => startBackground(f.id));
+      btn.addEventListener("focus", () => startBackground(f.id));
+      btn.addEventListener("blur", stopBackground);
       grid.appendChild(btn);
     });
+    grid.onmouseleave = stopBackground;
     show("home");
   }
 
   function start(fieldId) {
+    stopBackground();
     adventure = ADVENTURES[fieldId];
     state = freshState();
     show("scene");
@@ -208,5 +265,6 @@
   $("#btn-home").addEventListener("click", renderHome);
   $("#btn-exit").addEventListener("click", () => { video.pause(); renderHome(); });
 
+  preloadImages();
   renderHome();
 })();

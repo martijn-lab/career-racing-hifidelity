@@ -40,6 +40,18 @@ p { line-height: 1.5; }
 .home-tag { font-weight: 900; font-style: italic; text-transform: uppercase; font-size: clamp(1.6rem, 3.6vw, 2.8rem); margin: 0; }
 .home-tag span { color: var(--accent); }
 
+/* hover background: two layers that crossfade, with a dark wash for readability */
+.home-bg { position: fixed; inset: 0; z-index: 0; background: center / cover no-repeat; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
+.home-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,15,18,.75) 0%, rgba(13,15,18,.35) 45%, rgba(13,15,18,.8) 100%); }
+.home-bg.visible { opacity: 1; }
+.home-head, .lanes { position: relative; z-index: 1; }
+/* while a background shows, the lanes turn see-through so the image comes through */
+#screen-home.has-bg .lane { background-color: rgba(23,26,31,.55); }
+#screen-home.has-bg .lane:nth-child(even) { background-color: rgba(32,36,43,.55); }
+#screen-home.has-bg .lane:hover, #screen-home.has-bg .lane:focus-visible { background-color: transparent; }
+#screen-home.has-bg .lane.open:hover, #screen-home.has-bg .lane.open:focus-visible { background-color: rgba(225,6,0,.35); }
+.lane-name, .lane-go, .lane-lock { text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+
 /* skew the row, un-skew the content */
 .lanes { --slant: -14deg; flex: 1; display: flex; min-height: 420px; max-height: 620px; transform: skewX(var(--slant)); margin: 0 7%; }
 .lane { flex: 1 1 0; border: 0; padding: 0; margin: 0; color: var(--text); font: inherit; cursor: pointer; position: relative; overflow: hidden; transition: flex-grow .35s ease, background-color .25s ease; }
@@ -50,9 +62,10 @@ p { line-height: 1.5; }
 .lane-name { font-size: clamp(1rem, 1.9vw, 1.5rem); font-weight: 800; }
 .lane-lock { width: clamp(22px, 2.2vw, 30px); height: auto; color: var(--muted); }
 .lane-go { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-2); }
-.lane.open:hover, .lane.open:focus-visible { flex-grow: 1.35; background: var(--accent); outline: none; }
+.lane.open:hover, .lane.open:focus-visible { flex-grow: 1.35; background-color: var(--accent); outline: none; }
 .lane.open:hover .lane-go, .lane.open:focus-visible .lane-go { color: #fff; }
 .lane.locked { cursor: not-allowed; }
+.lane:focus-visible { outline: none; }
 .lane.locked .lane-name { color: var(--muted); }
 
 /* phones: stack the lanes as slanted bars */
