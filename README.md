@@ -1,4 +1,4 @@
-# Pit Lane Pathways — Motorsport Careers Adventure (Photography POC)
+# Unlock Your Lane — Motorsport Careers Adventure (Photography POC)
 
 A "choose your own adventure" web app built on real filmed video. Players pick a field
 (only **Photography** is unlocked), make choices across a race day, and receive a score,
