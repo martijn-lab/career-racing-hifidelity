@@ -39,17 +39,22 @@
   }
 
   /* ---------- home ---------- */
+  const LOCK_ICON = `<svg class="lane-lock" viewBox="0 0 24 30" aria-hidden="true"><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="2" y="12" width="20" height="17" rx="2" fill="currentColor"/><circle cx="12" cy="19" r="2.2" fill="var(--bg)"/><rect x="11" y="19" width="2" height="5" fill="var(--bg)"/></svg>`;
+
   function renderHome() {
     const grid = $("#field-grid");
     grid.innerHTML = "";
     FIELDS.forEach((f) => {
       const btn = document.createElement("button");
-      btn.className = "field-card" + (f.available ? "" : " locked");
+      btn.className = "lane" + (f.available ? " open" : " locked");
+      btn.setAttribute("role", "listitem");
       btn.disabled = !f.available;
+      btn.setAttribute("aria-label", f.available ? `Start ${f.name}` : `${f.name} (locked, coming soon)`);
       btn.innerHTML = `
-        <span class="field-icon">${f.icon}</span>
-        <span class="field-name">${f.name}</span>
-        <span class="field-tag">${f.available ? f.tagline : "🔒 " + f.tagline}</span>`;
+        <span class="lane-inner">
+          <span class="lane-name">${f.name}</span>
+          ${f.available ? `<span class="lane-go">Start &rarr;</span>` : LOCK_ICON}
+        </span>`;
       if (f.available) btn.addEventListener("click", () => start(f.id));
       grid.appendChild(btn);
     });
