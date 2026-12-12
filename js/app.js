@@ -16,6 +16,7 @@
 
   /* ---------- helpers ---------- */
   function show(name) {
+    if (name !== "results") stopScoreRing();
     Object.values(screens).forEach((s) => s.classList.remove("active"));
     screens[name].classList.add("active");
     window.scrollTo(0, 0);
@@ -227,9 +228,7 @@
 
     $("#result-badge").textContent = ending.badge;
     $("#result-ending").textContent = ending.text;
-    $("#result-score").textContent = state.points;
     $("#result-max").textContent = max;
-    $("#result-bar").style.width = pct + "%";
     $("#result-retries").textContent = state.retries ? `Restarted from checkpoint ${state.retries}×` : "";
 
     $("#persona-name").textContent = persona.name;
@@ -253,9 +252,54 @@
     $("#path-list").innerHTML = state.path.map((p) => `<li><b>${p.scene}</b> ${p.choice}</li>`).join("");
 
     show("results");
+    animateScoreRing(state.points, max);
+  }
+
+  /* ---------- score ring animation ---------- */
+  const RING_SECONDS = 2.2;
+  const ringFill = $("#ring-fill");
+  const RING_LENGTH = 2 * Math.PI * 88; // circumference of the ring (r = 88)
+  let ringFrame = null;
+
+  function animateScoreRing(points, max) {
+    cancelAnimationFrame(ringFrame);
+    const target = max ? points / max : 0;
+    const rest = $("#results-rest");
+    const hint = $("#scroll-hint");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const duration = reduceMotion ? 0 : RING_SECONDS * 1000;
+
+    // lock scrolling and hide the rest until the ring is full
+    document.body.classList.add("scroll-locked");
+    rest.classList.remove("revealed");
+    hint.classList.remove("visible");
+    ringFill.style.strokeDasharray = RING_LENGTH;
+    ringFill.style.strokeDashoffset = RING_LENGTH;
+    $("#result-score").textContent = 0;
+
+    const t0 = performance.now();
+    const tick = (now) => {
+      const t = duration ? Math.min(1, (now - t0) / duration) : 1;
+      const eased = 1 - Math.pow(1 - t, 3); // ease-out
+      ringFill.style.strokeDashoffset = RING_LENGTH * (1 - target * eased);
+      $("#result-score").textContent = Math.round(points * eased);
+      if (t < 1) { ringFrame = requestAnimationFrame(tick); return; }
+      ringFrame = null;
+      document.body.classList.remove("scroll-locked");
+      rest.classList.add("revealed");
+      hint.classList.add("visible");
+    };
+    ringFrame = requestAnimationFrame(tick);
+  }
+
+  function stopScoreRing() {
+    cancelAnimationFrame(ringFrame);
+    ringFrame = null;
+    document.body.classList.remove("scroll-locked");
   }
 
   /* ---------- wiring ---------- */
+  $("#scroll-hint").addEventListener("click", () => $("#results-rest").scrollIntoView({ behavior: "smooth" }));
   video.addEventListener("ended", afterVideo);
   video.addEventListener("error", () => { if (current && current.video) showPlaceholder(); });
   skipBtn.addEventListener("click", () => { video.pause(); afterVideo(); });

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Unlock Your Lane — Motorsport Careers Adventure</title>
-  <link rel="stylesheet" href="css/styles.css?v=6" />
+  <link rel="stylesheet" href="css/styles.css?v=7" />
 </head>
 <body>
   <!-- 1. FIELD CHOICE -->
@@ -46,12 +46,31 @@
 
   <!-- 3. RESULTS -->
   <section id="screen-results" class="screen">
-    <div class="results">
+    <!-- score ring: the only thing on screen until it has filled up -->
+    <div class="score-hero">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e10600" />
+              <stop offset="100%" stop-color="#ffb400" />
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="100" cy="100" r="88" />
+          <circle id="ring-fill" class="ring-fill" cx="100" cy="100" r="88" />
+        </svg>
+        <div class="ring-text" role="status" aria-live="polite">
+          <span id="result-score" class="ring-num">0</span>
+          <span class="ring-max">of <span id="result-max"></span> pts</span>
+        </div>
+      </div>
+      <button id="scroll-hint" class="scroll-hint" type="button">See your results<span class="scroll-arrow">&darr;</span></button>
+    </div>
+
+    <div id="results-rest" class="results">
       <div class="card result-head">
         <div id="result-badge" class="badge"></div>
         <p id="result-ending"></p>
-        <div class="score-line"><span id="result-score" class="score-num"></span> / <span id="result-max"></span> pts</div>
-        <div class="bar"><span id="result-bar"></span></div>
         <small id="result-retries" class="muted"></small>
       </div>
 
@@ -81,7 +100,7 @@
     </div>
   </section>
 
-  <script src="js/story.js?v=6"></script>
-  <script src="js/app.js?v=6"></script>
+  <script src="js/story.js?v=7"></script>
+  <script src="js/app.js?v=7"></script>
 </body>
 </html>
