@@ -257,7 +257,7 @@
 
   /* ---------- score ring animation ---------- */
   const RING_SECONDS = 2.2;   // how long the ring takes to fill
-  const BADGE_SECONDS = 1.2;  // how long the ending title shows before scrolling is allowed
+  const BADGE_SECONDS = 2;    // how long the ending title + text show before scrolling is allowed
   const ringFill = $("#ring-fill");
   const RING_LENGTH = 2 * Math.PI * 88; // circumference of the ring (r = 88)
   let ringFrame = null;
@@ -269,7 +269,7 @@
     const target = max ? points / max : 0;
     const rest = $("#results-rest");
     const hint = $("#scroll-hint");
-    const badge = $("#result-badge");
+    const badge = $("#result-ending-wrap");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const duration = reduceMotion ? 0 : RING_SECONDS * 1000;
 
@@ -290,7 +290,7 @@
       $("#result-score").textContent = Math.round(points * eased);
       if (t < 1) { ringFrame = requestAnimationFrame(tick); return; }
       ringFrame = null;
-      // 1) ring is full: show the ending title under it
+      // 1) ring is full: show the ending title, then its text, under it
       badge.classList.add("visible");
       // 2) after a moment, allow scrolling to the rest of the results
       badgeTimer = setTimeout(() => {
