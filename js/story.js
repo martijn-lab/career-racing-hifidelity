@@ -109,7 +109,7 @@ const PHOTOGRAPHY = {
       checkpoint: true, // the 6A1 ending sends players back here
       prompt: "A sponsor has asked you for a high quality shot of their driver, but you hear some nearby commotion. Where do you go?",
       choices: [
-        { label: "Keep exploring the track and see if an opportunity presents itself",       next: "6A", points: 0,  traits: { professional: 0 } },
+        { label: "Keep exploring the track and see if an opportunity presents itself",       next: "6A", points: -10,  traits: { professional: 0 } },
         { label: "Observe the nearby commotion",                                             next: "6B", points: 5,  traits: { professional: 1 } },
         { label: "Stay focused and head to the garage",                                      next: "6C", points: 20, traits: { professional: 3 } },
       ],
