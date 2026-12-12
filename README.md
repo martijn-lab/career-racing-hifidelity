@@ -24,8 +24,10 @@ Until a file is present, the app shows a placeholder card with a **Continue** bu
 | 1    | `1-intro.mp4` | Start. Question: where to go first |
 | 2A   | `2A-paddock.mp4` | Ends with the camera settings question (3) |
 | 2B   | `2B-along-the-track.mp4` | Ends with the camera settings question (3) |
-| 4A   | `4A-change-iso.mp4` | → 5 |
-| 4B   | `4B-change-shutter-speed.mp4` | → 5 |
+| 4A   | `4A-paddock-change-iso.mp4` | Paddock route, changed ISO → 5 |
+| 4B   | `4B-paddock-change-shutter-speed.mp4` | Paddock route, changed shutter speed → 5 |
+| 4A   | `4A-track-change-iso.mp4` | Track route, changed ISO → 5 |
+| 4B   | `4B-track-change-shutter-speed.mp4` | Track route, changed shutter speed → 5 |
 | 5    | `5-sponsor-shot-request.mp4` | Question: sponsor shot (checkpoint) |
 | 6A   | `6A-explore.mp4` | → 6A1 checkpoint, back to 5 |
 | 6B   | `6B-observing-commotion.mp4` | → Split 1 question |

@@ -62,30 +62,44 @@ const PHOTOGRAPHY = {
       ],
     },
 
-    // 2A and 2B end with the same question (3 – camera settings)
+    // 2A and 2B end with the same question (3 – camera settings).
+    // Question 3 is listed twice so the ISO / shutter speed videos match where you went.
     "2A": {
       code: "2A", title: "The Paddock",
       video: "videos/2A-paddock.mp4",
-      next: "3",
+      next: "3-paddock",
     },
     "2B": {
       code: "2B", title: "Along the Track",
       video: "videos/2B-along-the-track.mp4",
-      next: "3",
+      next: "3-track",
     },
 
-    "3": {
+    // 3 – camera settings, after the paddock (2A)
+    "3-paddock": {
       code: "3", title: "Camera Settings",
-      video: null, // question only (asked at the end of 2A / 2B). Add a file here if you film one.
+      video: null, // question only (asked at the end of 2A)
       prompt: "There are clouds forming, making everything darker and darker by the minute. Which setting do you change?",
       choices: [
-        { label: "Change the ISO",           next: "4A", points: 5,  traits: { technical: 1 } },
-        { label: "Change the shutter speed", next: "4B", points: 15, traits: { technical: 3 } },
+        { label: "Change the ISO",           next: "4A-paddock", points: 5,  traits: { technical: 1 } },
+        { label: "Change the shutter speed", next: "4B-paddock", points: 15, traits: { technical: 3 } },
+      ],
+    },
+    // 3 – camera settings, along the track (2B)
+    "3-track": {
+      code: "3", title: "Camera Settings",
+      video: null, // question only (asked at the end of 2B)
+      prompt: "There are clouds forming, making everything darker and darker by the minute. Which setting do you change?",
+      choices: [
+        { label: "Change the ISO",           next: "4A-track", points: 5,  traits: { technical: 1 } },
+        { label: "Change the shutter speed", next: "4B-track", points: 15, traits: { technical: 3 } },
       ],
     },
 
-    "4A": { code: "4A", title: "Changing the ISO",  video: "videos/4A-change-iso.mp4",                      next: "5" },
-    "4B": { code: "4B", title: "Changing the Shutter Speed", video: "videos/4B-change-shutter-speed.mp4",   next: "5" },
+    "4A-paddock": { code: "4A", title: "Changing the ISO (Paddock)",           video: "videos/4A-paddock-change-iso.mp4",           next: "5" },
+    "4B-paddock": { code: "4B", title: "Changing the Shutter Speed (Paddock)", video: "videos/4B-paddock-change-shutter-speed.mp4", next: "5" },
+    "4A-track":   { code: "4A", title: "Changing the ISO (Track)",             video: "videos/4A-track-change-iso.mp4",             next: "5" },
+    "4B-track":   { code: "4B", title: "Changing the Shutter Speed (Track)",   video: "videos/4B-track-change-shutter-speed.mp4",   next: "5" },
 
     "5": {
       code: "5", title: "Sponsor Shot Request",
