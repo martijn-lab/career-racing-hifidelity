@@ -229,18 +229,20 @@
   /* ---------- checkpoint (6A1) ---------- */
   function showCheckpoint() {
     video.pause();
-    $("#checkpoint-text").textContent = ENDINGS.checkpoint.text;
+    // the choice that led here keeps its points, so a penalty sticks
+    const last = state.path[state.path.length - 1];
+    if (last) last.checkpoint = true;
+    const lost = last && last.points < 0 ? ` That cost you ${-last.points} points.` : "";
+    $("#checkpoint-text").textContent = ENDINGS.checkpoint.text + lost;
     show("checkpoint");
   }
 
   function retryFromCheckpoint() {
-    const cp = state.checkpoint;
-    state.points = cp.points;
-    state.traits = { ...cp.traits };
-    state.path = [...cp.path];
+    // points, traits and the choice list are kept as they are,
+    // so the choice that led to the checkpoint (and its penalty) still counts
     state.retries += 1;
     show("scene");
-    goTo(cp.id);
+    goTo(state.checkpoint.id);
   }
 
   /* ---------- results ---------- */
@@ -280,7 +282,8 @@
     $("#path-list").innerHTML = state.path.map((p) => {
       const cls = p.points > 0 ? "gain" : p.points < 0 ? "loss" : "zero";
       const pts = (p.points > 0 ? "+" : "") + p.points;
-      return `<li><span class="path-choice"><b>${p.scene}</b> ${p.choice}</span><span class="path-pts ${cls}">${pts} pts</span></li>`;
+      const note = p.checkpoint ? `<small class="path-note">↺ back to the checkpoint</small>` : "";
+      return `<li><span class="path-choice"><b>${p.scene}</b> ${p.choice}${note}</span><span class="path-pts ${cls}">${pts} pts</span></li>`;
     }).join("") + `<li class="path-total"><span class="path-choice">Total</span><span class="path-pts">${state.points} pts</span></li>`;
 
     show("results");
@@ -298,7 +301,7 @@
   function animateScoreRing(points, max) {
     cancelAnimationFrame(ringFrame);
     clearTimeout(badgeTimer);
-    const target = max ? points / max : 0;
+    const target = max ? Math.max(0, Math.min(1, points / max)) : 0;
     const rest = $("#results-rest");
     const hint = $("#scroll-hint");
     const badge = $("#result-ending-wrap");

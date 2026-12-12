@@ -161,6 +161,7 @@ summary { cursor: pointer; font-weight: 700; }
 .path { color: var(--muted); list-style: none; padding: 0; margin: .8rem 0 0; }
 .path li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid #262b33; }
 .path b { color: var(--accent); margin-right: .4rem; }
+.path-note { display: block; font-size: .8rem; color: var(--accent); margin-top: .15rem; }
 .path-pts { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .path-pts.gain { color: #3ecf6e; }
 .path-pts.loss { color: var(--accent); }

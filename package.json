@@ -1,7 +1,7 @@
 {
   "name": "unlock-your-lane",
   "productName": "Unlock Your Lane",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Choose-your-own-adventure motorsport careers app (Photography proof of concept)",
   "main": "desktop/main.js",
   "private": true,
