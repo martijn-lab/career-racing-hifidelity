@@ -1,0 +1,65 @@
+# Builds the desktop app for Mac and Windows and attaches it to a GitHub Release.
+# Run it from the Actions tab ("Build desktop app" → "Run workflow"),
+# or push a tag such as v1.0.1.
+name: Build desktop app
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (e.g. 1.0.1)"
+        required: true
+        default: "1.0.0"
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: macos-latest
+            args: --mac zip --arm64 --x64 -c.mac.identity=-
+          - os: windows-latest
+            args: --win zip --x64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx electron-builder ${{ matrix.args }} --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-${{ matrix.os }}
+          path: dist/*.zip
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.event.inputs.version || github.ref_name }}
+        run: |
+          TAG="v${VERSION#v}"
+          gh release create "$TAG" out/*.zip \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Unlock Your Lane $TAG" \
+            --notes "Download the zip for your computer, unzip it and open **Unlock Your Lane**.
+          - **Mac with Apple Silicon (M1/M2/M3/M4):** Unlock-Your-Lane-mac-arm64.zip
+          - **Mac with Intel:** Unlock-Your-Lane-mac-x64.zip
+          - **Windows:** Unlock-Your-Lane-win-x64.zip
+
+          The first time you open it, your computer may warn that the app is from an unidentified developer. See the README (Desktop app) for how to open it anyway."
