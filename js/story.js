@@ -83,8 +83,8 @@ const PHOTOGRAPHY = {
       video: null, // question only (asked at the end of 2A)
       prompt: "There are clouds forming, making everything darker and darker by the minute. Which setting do you change?",
       choices: [
-        { label: "Change the ISO",           next: "4A-paddock", points: 5,  traits: { technical: 1 } },
-        { label: "Change the shutter speed", next: "4B-paddock", points: 15, traits: { technical: 3 } },
+        { label: "Change the ISO",           next: "4A-paddock", points: 15, traits: { technical: 3 } },
+        { label: "Change the shutter speed", next: "4B-paddock", points: 5,  traits: { technical: 1 } },
       ],
     },
     // 3 – camera settings, along the track (2B)
@@ -93,8 +93,8 @@ const PHOTOGRAPHY = {
       video: null, // question only (asked at the end of 2B)
       prompt: "There are clouds forming, making everything darker and darker by the minute. Which setting do you change?",
       choices: [
-        { label: "Change the ISO",           next: "4A-track", points: 5,  traits: { technical: 1 } },
-        { label: "Change the shutter speed", next: "4B-track", points: 15, traits: { technical: 3 } },
+        { label: "Change the ISO",           next: "4A-track", points: 15, traits: { technical: 3 } },
+        { label: "Change the shutter speed", next: "4B-track", points: 5,  traits: { technical: 1 } },
       ],
     },
 
