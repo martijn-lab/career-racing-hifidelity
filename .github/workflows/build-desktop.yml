@@ -9,7 +9,7 @@ on:
       version:
         description: "Release version (e.g. 1.0.1)"
         required: true
-        default: "1.0.0"
+        default: "1.0.1"
   push:
     tags: ["v*"]
 
@@ -22,7 +22,7 @@ jobs:
       matrix:
         include:
           - os: macos-latest
-            args: --mac zip --arm64 --x64 -c.mac.identity=-
+            args: --mac zip --arm64 --x64
           - os: windows-latest
             args: --win zip --x64
     runs-on: ${{ matrix.os }}

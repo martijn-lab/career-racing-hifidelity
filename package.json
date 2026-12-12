@@ -1,7 +1,7 @@
 {
   "name": "unlock-your-lane",
   "productName": "Unlock Your Lane",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Choose-your-own-adventure motorsport careers app (Photography proof of concept)",
   "main": "desktop/main.js",
   "private": true,
@@ -14,11 +14,33 @@
     "appId": "nl.unlockyourlane.app",
     "productName": "Unlock Your Lane",
     "artifactName": "Unlock-Your-Lane-${os}-${arch}.${ext}",
-    "directories": { "output": "dist" },
-    "files": ["index.html", "css/**", "js/**", "images/**", "videos/**", "desktop/**", "package.json"],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "css/**",
+      "js/**",
+      "images/**",
+      "videos/**",
+      "desktop/**",
+      "package.json"
+    ],
     "asar": false,
-    "mac": { "category": "public.app-category.education", "identity": null, "target": ["zip"] },
-    "win": { "target": ["zip"], "signAndEditExecutable": false }
+    "mac": {
+      "category": "public.app-category.education",
+      "identity": "-",
+      "target": [
+        "zip"
+      ],
+      "hardenedRuntime": false
+    },
+    "win": {
+      "target": [
+        "zip"
+      ],
+      "signAndEditExecutable": false
+    }
   },
   "devDependencies": {
     "electron": "^39.0.0",
