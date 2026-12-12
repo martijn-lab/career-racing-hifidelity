@@ -141,7 +141,8 @@ const PHOTOGRAPHY = {
         { label: "Stay and look for a spontaneous photo",                  next: "6B1B", points: 15, traits: { creative: 3 } },
       ],
     },
-    "6B1B": { code: "6B1B", title: "Staying + Spontaneous Photo", video: "videos/6B1B-staying-spontaneous-photo.mp4", next: "7B" },
+    // 6B1B shows the same podium photo as 6C1A
+    "6B1B": { code: "6B1B", title: "Staying + Spontaneous Photo", image: "images/6C1A-podium-photo.jpg", imageSeconds: 5, next: "7B" },
 
     // 6C – got the shot → split 2
     "6C": {
