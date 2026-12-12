@@ -26,7 +26,6 @@ Until a file is present, the app shows a placeholder card with a **Continue** bu
 | 2B   | `2B-along-the-track.mp4` | Ends with the camera settings question (3) |
 | 4A   | `4A-change-iso.mp4` | → 5 |
 | 4B   | `4B-change-shutter-speed.mp4` | → 5 |
-| 4C   | `4C-change-aperture.mp4` | → 5 |
 | 5    | `5-sponsor-shot-request.mp4` | Question: sponsor shot (checkpoint) |
 | 6A   | `6A-explore.mp4` | → 6A1 checkpoint, back to 5 |
 | 6B   | `6B-observing-commotion.mp4` | → Split 1 question |

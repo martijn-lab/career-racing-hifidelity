@@ -81,14 +81,11 @@ const PHOTOGRAPHY = {
       choices: [
         { label: "Change the ISO",           next: "4A", points: 5,  traits: { technical: 1 } },
         { label: "Change the shutter speed", next: "4B", points: 15, traits: { technical: 3 } },
-        { label: "Change the aperture",      next: "4C", points: 0,  traits: { technical: 0 } },
       ],
     },
 
     "4A": { code: "4A", title: "Changing the ISO",  video: "videos/4A-change-iso.mp4",                      next: "5" },
     "4B": { code: "4B", title: "Changing the Shutter Speed", video: "videos/4B-change-shutter-speed.mp4",   next: "5" },
-    "4C": { code: "4C", title: "Changing the Aperture", video: "videos/4C-change-aperture.mp4",             next: "5" },
-     
 
     "5": {
       code: "5", title: "Sponsor Shot Request",
