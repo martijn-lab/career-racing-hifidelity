@@ -131,6 +131,7 @@
     const sc = adventure.scenes[id];
     if (!sc) return console.error("Unknown scene", id);
     current = { id, ...sc };
+    clearTimeout(imageTimer);
 
     if (sc.checkpoint) state.checkpoint = { id, ...snapshot(state) };
     if (sc.ending === "checkpoint") return showCheckpoint();
@@ -141,19 +142,45 @@
     overlay.classList.remove("visible");
     overlay.innerHTML = "";
     placeholder.classList.remove("visible");
-    screens.scene.classList.toggle("no-video", !sc.video);
+    sceneImage.classList.add("hidden");
+    screens.scene.classList.toggle("no-video", !sc.video && !sc.image);
 
-    if (sc.video) playVideo(sc.video);
+    if (sc.image) showImage(sc);
+    else if (sc.video) playVideo(sc.video);
     else { video.removeAttribute("src"); video.load(); video.classList.add("hidden"); afterVideo(); }
   }
 
   function playVideo(src) {
     video.classList.remove("hidden");
+    skipBtn.textContent = "Skip ⏭";
     skipBtn.hidden = false;
     video.src = src;
     video.load();
     const p = video.play();
     if (p && p.catch) p.catch(() => { /* autoplay blocked — controls let the user start it */ });
+  }
+
+  /* ---------- photo scenes (image instead of video) ---------- */
+  const sceneImage = $("#scene-image");
+  const shutterFlash = $("#shutter-flash");
+  let imageTimer = null;
+
+  function showImage(sc) {
+    video.pause();
+    video.removeAttribute("src"); video.load();
+    video.classList.add("hidden");
+    sceneImage.onload = () => {
+      if (current.image !== sc.image) return; // player already moved on
+      sceneImage.classList.remove("hidden");
+      // camera-flash effect, as if the photo has just been taken
+      shutterFlash.classList.remove("flash"); void shutterFlash.offsetWidth; shutterFlash.classList.add("flash");
+      skipBtn.textContent = "Continue ⏭";
+      skipBtn.hidden = false;
+      imageTimer = setTimeout(afterVideo, (sc.imageSeconds || 5) * 1000);
+    };
+    sceneImage.onerror = () => { if (current.image === sc.image) showPlaceholder(); };
+    sceneImage.alt = sc.title;
+    sceneImage.src = sc.image;
   }
 
   function showPlaceholder() {
@@ -162,13 +189,14 @@
     placeholder.innerHTML = `
       <div class="ph-code">${current.code}</div>
       <div class="ph-title">${current.title}</div>
-      <div class="ph-note">Video not found:<br><code>${current.video}</code></div>
+      <div class="ph-note">${current.image ? "Photo" : "Video"} not found:<br><code>${current.image || current.video}</code></div>
       <button class="btn primary" id="ph-continue">Continue ▶</button>`;
     placeholder.classList.add("visible");
     $("#ph-continue").addEventListener("click", () => { placeholder.classList.remove("visible"); afterVideo(); });
   }
 
   function afterVideo() {
+    clearTimeout(imageTimer);
     skipBtn.hidden = true;
     const sc = current;
     if (sc.ending) return showResults(sc.ending);
@@ -318,7 +346,7 @@
   $("#btn-quit").addEventListener("click", renderHome);
   $("#btn-play-again").addEventListener("click", () => start("photography"));
   $("#btn-home").addEventListener("click", renderHome);
-  $("#btn-exit").addEventListener("click", () => { video.pause(); renderHome(); });
+  $("#btn-exit").addEventListener("click", () => { clearTimeout(imageTimer); video.pause(); renderHome(); });
 
   preloadImages();
   renderHome();

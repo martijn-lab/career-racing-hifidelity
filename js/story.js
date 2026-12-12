@@ -44,6 +44,8 @@ const TRAITS = {
      id       – unique key (matches the codes on the flowchart)
      code     – label from the flowchart (shown small in the corner)
      video    – path to the video file (put files in /videos)
+     image    – show a photo instead of a video (put files in /images);
+                imageSeconds sets how long it stays on screen (default 5)
      prompt   – the question shown when the video ends (optional)
      choices  – buttons; each has `next`, `points` and `traits`
      next     – where to go automatically if there are no choices
@@ -157,7 +159,8 @@ const PHOTOGRAPHY = {
         { label: "Call it a day, go home, and perfect the edits",              next: "6C1B", points: 5,  traits: { technical: 1} },
       ],
     },
-    "6C1A": { code: "6C1A", title: "Staying + Spontaneous Photo", video: "videos/6C1A-staying-spontaneous-photo.mp4", next: "7D" },
+    // 6C1A shows a photo instead of a video. imageSeconds = how long it stays on screen.
+    "6C1A": { code: "6C1A", title: "Staying + Spontaneous Photo", image: "images/6C1A-podium-photo.jpg", imageSeconds: 5, next: "7D" },
     "6C1B": { code: "6C1B", title: "Home After the Race", video: "videos/6C1B-home-after-race.mp4", next: "7C" },
 
     // Endings — one for each combination of "got the driver shot?" and "stayed after?"
