@@ -137,11 +137,10 @@ const PHOTOGRAPHY = {
       video: null,
       prompt: "You missed the sponsor shot but got a good shot of the crash. What do you do now?",
       choices: [
-        { label: "Call it a day, go home, and perfect the edits",          next: "6B1A", points: 5,  traits: { technical: 1 } },
+        { label: "Call it a day, go home, and perfect the edits",          next: "7A",   points: 5,  traits: { technical: 1 } },
         { label: "Stay and look for a spontaneous photo",                  next: "6B1B", points: 15, traits: { creative: 3 } },
       ],
     },
-    "6B1A": { code: "6B1A", title: "Going Home",  video: "videos/6B1A-go-home.mp4", next: "7A" },
     "6B1B": { code: "6B1B", title: "Staying + Spontaneous Photo", video: "videos/6B1B-staying-spontaneous-photo.mp4", next: "7B" },
 
     // 6C – got the shot → split 2
@@ -156,12 +155,11 @@ const PHOTOGRAPHY = {
       prompt: "You got the sponsor shot. The race is over, what next?",
       choices: [
         { label: "Stay and look for a spontaneous photo",                      next: "6C1A", points: 15, traits: { creative: 3, people: 1 } },
-        { label: "Call it a day, go home, and perfect the edits",              next: "6C1B", points: 5,  traits: { technical: 1} },
+        { label: "Call it a day, go home, and perfect the edits",              next: "7C",   points: 5,  traits: { technical: 1} },
       ],
     },
     // 6C1A shows a photo instead of a video. imageSeconds = how long it stays on screen.
     "6C1A": { code: "6C1A", title: "Staying + Spontaneous Photo", image: "images/6C1A-podium-photo.jpg", imageSeconds: 5, next: "7D" },
-    "6C1B": { code: "6C1B", title: "Home After the Race", video: "videos/6C1B-home-after-race.mp4", next: "7C" },
 
     // Endings — one for each combination of "got the driver shot?" and "stayed after?"
     "7A": { code: "7A", title: "Ending: No Driver Shot, Went Home",   video: "videos/7A-no-shot-went-home.mp4", ending: "noShotHome" },

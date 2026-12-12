@@ -31,14 +31,12 @@ Until a file is present, the app shows a placeholder card with a **Continue** bu
 | 5    | `5-sponsor-shot-request.mp4` | Question: sponsor shot (checkpoint) |
 | 6A   | `6A-explore.mp4` | → 6A1 checkpoint, back to 5 |
 | 6B   | `6B-observing-commotion.mp4` | → Split 1 question |
-| 6B1A | `6B1A-go-home.mp4` | → 7A |
 | 6B1B | `6B1B-staying-spontaneous-photo.mp4` | → 7B |
 | 6C   | `6C-get-shot.mp4` | → Split 2 question |
 | 6C1A | *(photo)* `images/6C1A-podium-photo.jpg` | Shows a photo for 5 seconds → 7D |
-| 6C1B | `6C1B-home-after-race.mp4` | → 7C |
-| 7A   | `7A-no-shot-went-home.mp4` | Results: no driver shot, went home |
+| 7A   | `7A-no-shot-went-home.mp4` | Results: no driver shot, went home (plays straight after "go home" in Split 1) |
 | 7B   | `7B-no-shot-stayed.mp4` | Results: no driver shot, stayed for a spontaneous shot |
-| 7C   | `7C-shot-went-home.mp4` | Results: driver shot, went home |
+| 7C   | `7C-shot-went-home.mp4` | Results: driver shot, went home (plays straight after "go home" in Split 2) |
 | 7D   | `7D-shot-stayed.mp4` | Results: driver shot, stayed after too |
 
 Use MP4 (H.264 + AAC) so the videos play on every browser and phone. Keep each file small

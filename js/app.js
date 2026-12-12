@@ -222,7 +222,7 @@
   function choose(sc, c) {
     state.points += c.points || 0;
     Object.entries(c.traits || {}).forEach(([k, v]) => (state.traits[k] = (state.traits[k] || 0) + v));
-    state.path.push({ scene: sc.code, choice: c.label });
+    state.path.push({ scene: sc.code, choice: c.label, points: c.points || 0 });
     goTo(c.next);
   }
 
@@ -277,7 +277,11 @@
         <span class="job-source">${j.source} ↗</span>
       </a>`).join("");
 
-    $("#path-list").innerHTML = state.path.map((p) => `<li><b>${p.scene}</b> ${p.choice}</li>`).join("");
+    $("#path-list").innerHTML = state.path.map((p) => {
+      const cls = p.points > 0 ? "gain" : p.points < 0 ? "loss" : "zero";
+      const pts = (p.points > 0 ? "+" : "") + p.points;
+      return `<li><span class="path-choice"><b>${p.scene}</b> ${p.choice}</span><span class="path-pts ${cls}">${pts} pts</span></li>`;
+    }).join("") + `<li class="path-total"><span class="path-choice">Total</span><span class="path-pts">${state.points} pts</span></li>`;
 
     show("results");
     animateScoreRing(state.points, max);
