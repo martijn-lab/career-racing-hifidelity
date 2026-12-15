@@ -15,13 +15,13 @@ const FIELDS = [
     images: ["images/photography-1.jpg", "images/photography-2.jpg", "images/photography-3.jpg"] },
   { id: "marketing", name: "Marketing", icon: "📈", available: false,
     tagline: "Coming soon",
-    images: ["images/marketing-1.jpg"] },
+    images: ["images/marketing-1.jpg", "images/marketing-2.jpg", "images/marketing-3.jpg"] },
   { id: "pr", name: "PR", icon: "🎙️", available: false,
     tagline: "Coming soon",
-    images: ["images/pr-1.jpg"] },
+    images: ["images/pr-1.jpg", "images/pr-2.jpg", "images/pr-3.jpg"] },
   { id: "events", name: "Event Management", icon: "🏁", available: false,
     tagline: "Coming soon",
-    images: ["images/events-1.jpg"] },
+    images: ["images/events-1.jpg", "images/events-2.jpg", "images/events-3.jpg"] },
 ];
 
 // Seconds each slideshow image stays on screen
