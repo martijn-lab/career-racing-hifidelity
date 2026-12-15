@@ -217,3 +217,34 @@ summary { cursor: pointer; font-weight: 700; text-transform: uppercase; }
   .actions { grid-template-columns: 1fr; }
   .trait { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* ================= homepage teaser: big "Try now" button ================= */
+.uyl-teaser { text-align: center; padding: 96px 0 100px; }
+.uyl-teaser-bg { position: absolute; inset: 0; background: url("../images/photography-1.jpg") center / cover no-repeat; }
+.uyl-teaser-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.6) 50%, rgba(0,0,0,.85) 100%); }
+.uyl-teaser .uyl-kicker { justify-content: center; }
+.uyl-teaser .uyl-logo { font-size: clamp(48px, 7vw, 92px); }
+.uyl-teaser .uyl-intro { margin: 20px auto 40px; }
+.try-now { display: inline-flex; align-items: center; gap: 16px; background: var(--accent); color: #fff; font-family: "Oswald", sans-serif; font-weight: 600; font-size: clamp(26px, 3vw, 36px); text-transform: uppercase; letter-spacing: .03em; padding: 20px 64px; border-radius: 999px; box-shadow: 0 10px 34px rgba(8,163,0,.35); transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
+.try-now:hover, .try-now:focus-visible { background: #0abf00; transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 40px rgba(8,163,0,.5); outline: none; }
+.try-now span { transition: transform .2s ease; }
+.try-now:hover span { transform: translateX(6px); }
+.uyl-fields { margin: 26px 0 0; font-size: 15px; color: #aaa; }
+.uyl-fields b { color: #fff; font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .try-now, .try-now span { transition: none; } }
+
+/* ================= dedicated Unlock Your Lane page ================= */
+.main-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.uyl-page { min-height: calc(100vh - var(--header-h) - 8px); min-height: calc(100dvh - var(--header-h) - 8px); display: flex; align-items: center; padding: 40px 0 56px; }
+.uyl-page .uyl-inner { width: 100%; }
+.uyl-page .lanes { height: min(52vh, 520px); min-height: 320px; }
+.crumbs { display: flex; gap: 10px; font-size: 14px; color: #999; margin-bottom: 26px; }
+.crumbs a { color: #ddd; }
+.crumbs a:hover { color: var(--accent); }
+
+@media (max-width: 900px) {
+  .uyl-teaser { padding: 64px 0 70px; }
+  .try-now { padding: 18px 44px; }
+  .uyl-page { min-height: 0; display: block; }
+  .uyl-page .lanes { height: auto; min-height: 0; }
+}

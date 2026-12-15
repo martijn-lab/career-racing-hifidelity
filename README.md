@@ -13,9 +13,11 @@ not an official Motorsport Jobs page (a small "Concept prototype" tag stays on s
 - The homepage (header, hero, latest jobs, categories, employers, news, footer) is rebuilt from
   screenshots of the real site, desktop and phone layouts. Images are in `images/site/`, the
   layout is in `css/site.css`. Links go nowhere and the search does nothing.
-- **Unlock Your Lane** is a new section directly under the hero (plus a "NEW" link in the menu
-  and in the footer). Clicking **Photography** opens the adventure full-screen over the page;
-  ✕, Esc, "Back to Motorsport Jobs" and quitting at the checkpoint return to the section.
+- The homepage (`index.html`) has a new **Unlock Your Lane** section directly under the hero
+  with a big **Try now** button (plus a "NEW" link in the menu and in the footer).
+- **Try now** opens its own page, `unlock-your-lane.html`, in the same site layout. There you
+  pick a field; **Photography** opens the adventure full-screen. ✕, Esc and "Choose another
+  field" return to the field selection; the logo and "Home" go back to the homepage.
 - The adventure and results use the site's green (#08A300), Roboto and Oswald (`fonts/`, both
   under the Open Font License). The styling is in `css/styles.css`.
 - The vacancies on the results page (`JOBS` in `js/story.js`) are **made-up examples** with
