@@ -32,6 +32,7 @@ h1, h2, h3 { line-height: 1.15; }
 .uyl-section.has-bg .lane:nth-child(even) { background-color: rgba(36,36,36,.55); }
 .uyl-section.has-bg .lane:hover, .uyl-section.has-bg .lane:focus-visible { background-color: transparent; }
 .uyl-section.has-bg .lane.open:hover, .uyl-section.has-bg .lane.open:focus-visible { background-color: rgba(8,163,0,.45); }
+.uyl-section.has-bg .lane.locked:hover, .uyl-section.has-bg .lane.locked:focus-visible { background-color: rgba(120,120,120,.45); }
 .lane-name, .lane-lock { text-shadow: 0 1px 8px rgba(0,0,0,.6); }
 
 /* slanted lanes: skew the row, un-skew the content */
@@ -48,7 +49,12 @@ h1, h2, h3 { line-height: 1.15; }
 .lane.open:hover .lane-go, .lane.open:focus-visible .lane-go { background: #000; }
 .lane.locked { cursor: not-allowed; }
 .lane:focus-visible { outline: none; }
-.lane.locked .lane-name { color: #8a8a8a; }
+.lane.locked .lane-name { color: #8a8a8a; transition: color .25s ease; }
+.lane.locked .lane-lock { transition: color .25s ease; }
+/* locked lanes widen like Photography, but in grey */
+.lane.locked:hover, .lane.locked:focus-visible { flex-grow: 1.35; background-color: #5c5c5c; }
+.lane.locked:hover .lane-name, .lane.locked:focus-visible .lane-name,
+.lane.locked:hover .lane-lock, .lane.locked:focus-visible .lane-lock { color: #e6e6e6; }
 
 @media (max-width: 900px) {
   .uyl-section { padding: 40px 0 44px; }
@@ -59,7 +65,7 @@ h1, h2, h3 { line-height: 1.15; }
   .lane { flex: none; height: 104px; clip-path: polygon(0 14%, 100% 0, 100% 86%, 0 100%); margin-top: -14px; }
   .lane:first-child { margin-top: 0; }
   .lane-inner { flex-direction: row; justify-content: space-between; transform: none; padding: 0 24px; }
-  .lane.open:hover, .lane.open:focus-visible { flex-grow: 0; }
+  .lane.open:hover, .lane.open:focus-visible, .lane.locked:hover, .lane.locked:focus-visible { flex-grow: 0; }
 }
 
 /* ================= full-screen adventure ================= */
