@@ -3,105 +3,306 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Unlock Your Lane — Motorsport Careers Adventure</title>
-  <link rel="stylesheet" href="css/styles.css?v=14" />
+  <title>Motorsport Jobs | Find your dream job in the world of motorsport</title>
+  <!-- CONCEPT PROTOTYPE: "Unlock Your Lane" shown inside a mock-up of the motorsportjobs.com homepage. -->
+  <link rel="stylesheet" href="css/site.css?v=15" />
+  <link rel="stylesheet" href="css/styles.css?v=15" />
 </head>
 <body>
-  <!-- 1. FIELD CHOICE -->
-  <section id="screen-home" class="screen">
-    <div id="home-bg-a" class="home-bg" aria-hidden="true"></div>
-    <div id="home-bg-b" class="home-bg" aria-hidden="true"></div>
-    <header class="home-head">
-      <h2 class="home-title">Choose your field&hellip;</h2>
-      <h1 class="home-tag">Unlock Your <span>Lane</span></h1>
-    </header>
-    <div id="field-grid" class="lanes" role="list"></div>
-  </section>
+  <!-- ============ SITE MOCK-UP: motorsportjobs.com homepage ============ -->
+  <div class="network-bar"></div>
 
-  <!-- 2. ADVENTURE -->
-  <section id="screen-scene" class="screen">
-    <div class="scene-bar">
-      <button id="btn-exit" class="icon-btn" aria-label="Exit">✕</button>
-      <div class="scene-meta"><span id="scene-code" class="code"></span><span id="scene-title"></span></div>
-      <span id="score-pill" class="pill">0 pts</span>
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Main">
+        <a href="#">Find jobs</a>
+        <a href="#">Career advice</a>
+        <a href="#">Find companies</a>
+        <a href="#unlock-your-lane" class="nav-new">Unlock your lane</a>
+      </nav>
+      <a href="#" class="site-logo" aria-label="Motorsport Jobs home"><img src="images/site/logo.png" alt="Motorsport Jobs" /></a>
+      <div class="header-actions">
+        <span class="user-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 22c0-4.7 3.8-8 8.5-8s8.5 3.3 8.5 8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+        <a href="#" class="pill-btn black">Login</a>
+        <span class="lang" aria-hidden="true"><svg viewBox="0 0 60 60" class="flag"><clipPath id="fc"><circle cx="30" cy="30" r="30"/></clipPath><g clip-path="url(#fc)"><path d="M0 0h60v60H0z" fill="#012169"/><path d="M0 0l60 60M60 0L0 60" stroke="#fff" stroke-width="12"/><path d="M0 0l60 60M60 0L0 60" stroke="#C8102E" stroke-width="5"/><path d="M30 0v60M0 30h60" stroke="#fff" stroke-width="18"/><path d="M30 0v60M0 30h60" stroke="#C8102E" stroke-width="10"/></g></svg><svg viewBox="0 0 24 24" class="chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></span>
+        <a href="#" class="pill-btn green">For employers <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.2 15.2L22 22" stroke="currentColor" stroke-width="2.2"/></svg></span>
     </div>
-    <div class="stage">
-      <video id="video" playsinline controls preload="auto"></video>
-      <div id="video-placeholder" class="placeholder"></div>
-      <img id="scene-image" class="scene-image hidden" alt="" />
-      <div id="shutter-flash" class="shutter-flash" aria-hidden="true"></div>
-      <button id="skip-btn" class="skip" hidden>Skip ⏭</button>
-    </div>
-    <div id="choice-overlay" class="choice-panel"></div>
-  </section>
+  </header>
 
-  <!-- 6A1 CHECKPOINT -->
-  <section id="screen-checkpoint" class="screen center">
-    <div class="card narrow">
-      <div class="big-emoji">⚠️</div>
-      <h2>Checkpoint</h2>
-      <p id="checkpoint-text"></p>
-      <button id="btn-retry-checkpoint" class="btn primary">Back to the sponsor request</button>
-      <button id="btn-quit" class="btn ghost">Quit to menu</button>
-    </div>
-  </section>
+  <main>
+    <!-- HERO -->
+    <section class="hero" style="background-image: url('images/site/hero.jpg')">
+      <div class="hero-inner container">
+        <h1 class="hero-title">Find your dream job</h1>
+        <p class="hero-sub">In the world of motorsport</p>
+        <a href="#" class="cv-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14M12 21V8m0 0l-6 6m6-6l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Upload your CV</a>
+        <form class="search" onsubmit="return false">
+          <input type="text" placeholder="What? e.g. Engineering" aria-label="What" />
+          <input type="text" placeholder="Where? e.g. Silverstone" aria-label="Where" />
+          <label class="radius"><select aria-label="Distance"><option>50 miles</option><option>10 miles</option><option>25 miles</option><option>100 miles</option></select></label>
+          <button type="submit" class="search-btn">Find jobs <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2"/></svg></button>
+        </form>
+        <a href="#unlock-your-lane" class="scroll-mouse" aria-label="Scroll down"><span></span></a>
+      </div>
+    </section>
 
-  <!-- 3. RESULTS -->
-  <section id="screen-results" class="screen">
-    <!-- score ring: the only thing on screen until it has filled up -->
-    <div class="score-hero">
-      <div class="ring-wrap">
-        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
-          <defs>
-            <linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#e10600" />
-              <stop offset="100%" stop-color="#ffb400" />
-            </linearGradient>
-          </defs>
-          <circle class="ring-bg" cx="100" cy="100" r="88" />
-          <circle id="ring-fill" class="ring-fill" cx="100" cy="100" r="88" />
-        </svg>
-        <div class="ring-text" role="status" aria-live="polite">
-          <span id="result-score" class="ring-num">0</span>
-          <span class="ring-max">of <span id="result-max"></span> pts</span>
+    <!-- ============ NEW: UNLOCK YOUR LANE ============ -->
+    <section id="unlock-your-lane" class="uyl-section">
+      <div id="home-bg-a" class="home-bg" aria-hidden="true"></div>
+      <div id="home-bg-b" class="home-bg" aria-hidden="true"></div>
+      <div class="container uyl-inner">
+        <div class="uyl-head">
+          <div>
+            <p class="uyl-kicker"><span class="new-badge">New</span> Not sure where you fit in motorsport?</p>
+            <h2 class="section-title light">Choose your field&hellip;</h2>
+          </div>
+          <h2 class="uyl-logo">Unlock your <span>lane</span></h2>
+        </div>
+        <p class="uyl-intro">Spend a real race day at Circuit Zandvoort, make the calls yourself and discover which motorsport career suits you, with matching vacancies at the end.</p>
+        <div id="field-grid" class="lanes" role="list"></div>
+      </div>
+    </section>
+
+    <!-- LATEST JOBS -->
+    <section class="band grey">
+      <div class="container"><h2 class="section-title">Latest jobs</h2></div>
+      <div class="carousel" data-carousel>
+        <div class="carousel-track">
+          <article class="job-card">
+            <div class="job-body">
+              <h3>CNC Turner Setter/Operator</h3>
+              <p class="company">Belman Performance Automotive</p>
+              <p class="meta"><span class="ico-pin">Daventry NN11, UK</span><span class="ico-clock">14.12.2026</span></p>
+              <p class="tags">Engineering | Automotive Engineering | Manufacturing Engineer | CNC Operator | CNC Turner</p>
+              <p class="desc"><b>What You Will Be Doing</b> We are seeking an experienced and motivated CNC Turner to join our precision</p>
+            </div>
+            <img src="images/site/job-bpa.jpg" alt="" />
+          </article>
+          <article class="job-card">
+            <div class="job-body">
+              <h3>Sub Assembly Manager</h3>
+              <p class="company">Blanchard Racing Team</p>
+              <p class="meta"><span class="ico-pin">Box Hill VIC 3128, Australia</span><span class="ico-clock">14.12.2026</span></p>
+              <p class="tags">Sub Assembly | English | A strong desire to provide excellent mechanical knowledge and diagnosis, with the</p>
+              <p class="desc"><b>Blanchard Racing Team (BRT)</b> is the youngest team in the Supercars Championship pit lane. BRT expanded its</p>
+            </div>
+            <img src="images/site/job-brt.jpg" alt="" />
+          </article>
+          <article class="job-card">
+            <div class="job-body">
+              <h3>Fabricator - Bodyshop</h3>
+              <p class="company">TWR</p>
+              <p class="meta"><span class="ico-pin">Newbury, UK</span><span class="ico-clock">10.12.2026</span></p>
+              <p class="tags">Body Shell Fabricator | Fabricator | MIG Fabricator | Restoration</p>
+              <p class="desc">TWR Performance is an automotive design, engineering, and manufacturing organisation specialising in the</p>
+            </div>
+            <img src="images/site/job-twr.jpg" alt="" />
+          </article>
+          <article class="job-card">
+            <div class="job-body">
+              <h3>Analysis Engineer</h3>
+              <p class="company">Xtrac Ltd</p>
+              <p class="meta"><span class="ico-pin">Thatcham, UK</span><span class="ico-clock">10.12.2026</span></p>
+              <p class="tags">Analysis Engineer | English | FEA | Ansys | Analysis</p>
+              <p class="desc"><b>Job Title:</b> Analysis Engineer <b>Reporting to:</b> Head of Gear Technology</p>
+            </div>
+            <img src="images/site/job-xtrac.jpg" alt="" />
+          </article>
+        </div>
+        <div class="container carousel-nav">
+          <button class="round-btn" data-prev aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <a href="#" class="view-all">View all vacancies <span aria-hidden="true">&rarr;</span></a>
+          <button class="round-btn" data-next aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
         </div>
       </div>
-      <div id="result-ending-wrap" class="ring-ending">
-        <div id="result-badge" class="badge ring-badge"></div>
-        <p id="result-ending" class="ring-ending-text"></p>
-        <small id="result-retries" class="muted"></small>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="band light">
+      <div class="container cat-grid">
+        <div class="cat-card">
+          <img src="images/site/cat-1.jpg" alt="" />
+          <h3>Motorsport categories</h3>
+          <ul><li>Recruiters<span>(592)</span></li><li>Formula 1<span>(278)</span></li><li>Motorsport<span>(87)</span></li><li>Automotive<span>(52)</span></li><li>Engineering<span>(48)</span></li></ul>
+          <a href="#" class="show-more">Show more <span aria-hidden="true">&darr;</span></a>
+        </div>
+        <div class="cat-card">
+          <img src="images/site/cat-2.jpg" alt="" />
+          <h3>Occupational field</h3>
+          <ul><li>Mechanical Engineering<span>(315)</span></li><li>Maintenance<span>(247)</span></li><li>Engineering<span>(215)</span></li><li>Racing Team<span>(142)</span></li><li>Electrical Engineering<span>(91)</span></li></ul>
+          <a href="#" class="show-more">Show more <span aria-hidden="true">&darr;</span></a>
+        </div>
+        <div class="cat-card">
+          <img src="images/site/cat-3.jpg" alt="" />
+          <h3>Jobs by countries</h3>
+          <ul><li>United Kingdom<span>(739)</span></li><li>United States<span>(152)</span></li><li>Germany<span>(54)</span></li><li>Italy<span>(18)</span></li><li>Switzerland<span>(18)</span></li></ul>
+          <a href="#" class="show-more">Show more <span aria-hidden="true">&darr;</span></a>
+        </div>
       </div>
-      <button id="scroll-hint" class="scroll-hint" type="button">See your results<span class="scroll-arrow">&darr;</span></button>
+    </section>
+
+    <!-- EMPLOYERS NOW HIRING -->
+    <section class="band black">
+      <div class="container"><h2 class="section-title">Employers now hiring</h2></div>
+      <div class="emp-row">
+        <div class="emp-card faded"><img src="images/site/emp-alpine.jpg" alt="" /><p class="emp-name">Alpine F1 Team</p><p class="emp-jobs">20 jobs online.</p><p class="emp-loc ico-pin">Enstone</p></div>
+        <div class="emp-card"><img src="images/site/emp-haas.jpg" alt="" /><p class="emp-name">Haas F1 Team</p><p class="emp-jobs">12 jobs online.</p><p class="emp-loc ico-pin">Banbury</p></div>
+        <div class="emp-card"><img src="images/site/emp-cadillac.jpg" alt="" /><p class="emp-name">Cadillac Formula 1® Team</p><p class="emp-jobs">14 jobs online.</p><p class="emp-loc ico-pin">Northamptonshire</p></div>
+        <div class="emp-card"><img src="images/site/emp-mercedes.jpg" alt="" /><p class="emp-name">Mercedes-AMG Petronas F1 Team</p><p class="emp-jobs">7 jobs online.</p><p class="emp-loc ico-pin">Brackley</p></div>
+        <div class="emp-card"><img src="images/site/emp-penske.jpg" alt="" /><p class="emp-name">Team Penske</p><p class="emp-jobs">29 jobs online.</p><p class="emp-loc ico-pin">Mooresville</p></div>
+        <div class="emp-card faded"><img src="images/site/emp-msport.jpg" alt="" /><p class="emp-name">M-Sport UK</p><p class="emp-jobs">1 job online.</p><p class="emp-loc ico-pin">Cockermouth</p></div>
+      </div>
+      <div class="container carousel-nav">
+        <button class="round-btn light" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <a href="#" class="view-all light">View all companies <span aria-hidden="true">&rarr;</span></a>
+        <button class="round-btn light" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      </div>
+    </section>
+
+    <!-- LATEST NEWS -->
+    <section class="band light">
+      <div class="container">
+        <h2 class="section-title">Latest news</h2>
+        <div class="news-grid">
+          <a href="#" class="news-item"><img src="images/site/news-1.jpg" alt="" /><span>When Wolff believed Antonelli would become F1 world champion: "2018"</span></a>
+          <a href="#" class="news-item"><img src="images/site/news-2.jpg" alt="" /><span>Reynolds makes shock switch to Dick Johnson Racing for Supercars 2027</span></a>
+          <a href="#" class="news-item"><img src="images/site/news-3.jpg" alt="" /><span>Lorenzo: Rossi 'damaging his reputation' by fixating over MotoGP 2015 title</span></a>
+          <a href="#" class="news-item"><img src="images/site/news-4.jpg" alt="" /><span>Honda reveals expanded Super Formula roster for 2027</span></a>
+          <a href="#" class="news-item"><img src="images/site/news-5.jpg" alt="" /><span>Ducati selects Fernandez to replace retired Marquez</span></a>
+          <a href="#" class="news-item"><img src="images/site/news-6.jpg" alt="" /><span>Vasseur resigns as Ferrari F1 team principal</span></a>
+          <a href="#" class="news-item"><img src="images/site/news-7.jpg" alt="" /><span>MotoGP to introduce exclusive paddock from 2027</span></a>
+          <a href="#" class="news-item"><img src="images/site/news-8.jpg" alt="" /><span>Antonelli's record-breaking F1 campaign in numbers</span></a>
+          <a href="#" class="news-item"><img src="images/site/news-9.jpg" alt="" /><span>Aston Martin ends controversial Ondas F1 sponsorship agreement</span></a>
+          <a href="#" class="news-item"><img src="images/site/news-10.jpg" alt="" /><span>The story behind F1's world championship trophy</span></a>
+          <a href="#" class="news-item"><img src="images/site/news-11.jpg" alt="" /><span>The key details of the Aston Martin Valkyrie evo update for 2027</span></a>
+          <a href="#" class="news-item"><img src="images/site/news-12.jpg" alt="" /><span>Reviewing all MotoGP supersubs in 2026</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <img class="footer-logo" src="images/site/logo-footer.png" alt="Motorsport Jobs, part of Motorsport Network" />
+      <div class="socials" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9H17l.5-4h-4V8.8c0-.5.3-.8.5-.8z" fill="currentColor"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M3 3h5.5l4.2 5.9L17.8 3H21l-6.8 7.9L21.5 21H16l-4.6-6.4L5.8 21H2.6l7.3-8.4z M6.2 4.6l10.6 14.8h1.4L7.7 4.6z" fill="currentColor"/></svg>
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M4 9h3.6v11H4zM5.8 3.5a2 2 0 110 4 2 2 0 010-4zM9.8 9h3.4v1.6c.5-.9 1.7-1.9 3.6-1.9 3.8 0 4.4 2.4 4.4 5.6V20h-3.6v-5c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H9.8z" fill="currentColor"/></svg>
+      </div>
+      <div class="footer-cols">
+        <div><h4>For applicants</h4><a href="#">My CV</a><a href="#">Find Jobs</a><a href="#">Motorsport Companies</a><a href="#">Career Advice</a><a href="#unlock-your-lane">Unlock Your Lane</a><a href="#">Motor Jobs</a></div>
+        <div><h4>For employers</h4><a href="#">Company Profile</a><a href="#">Manage Jobs</a></div>
+        <div><h4>About</h4><a href="#">About us</a><a href="#">Terms of service</a><a href="#">Motorsport.com</a><a href="#">Autosport.com</a></div>
+        <div><h4>Contact us</h4><a href="#">contact@motorsportjobs.com</a><a href="#">Call the Motorsport Jobs team</a><a href="#">+44 (0)208 050 0481 (UK)</a><p>Unit 4, Oxford Court, St. James Road, Brackley, NN13 7XY</p></div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Motorsportjobs.com. <span>All rights reserved. Part of</span> <b>MOTORSPORT NETWORK</b>.</p>
+        <p class="legal"><a href="#">Terms &amp; Conditions</a><a href="#">Cookie Policy</a><a href="#">Privacy Policy</a></p>
+      </div>
     </div>
+  </footer>
 
-    <div id="results-rest" class="results">
-      <div class="card">
-        <p class="eyebrow">Your photographer personality</p>
-        <h2 id="persona-name"></h2>
-        <p id="persona-text"></p>
-        <div id="trait-bars" class="traits"></div>
-        <h3>Roles that could suit you</h3>
-        <ul id="persona-roles" class="roles"></ul>
+  <div class="prototype-tag" title="Unlock Your Lane – student concept, not an official Motorsport Jobs feature">Concept prototype</div>
+
+  <!-- ============ UNLOCK YOUR LANE: full-screen experience ============ -->
+  <div id="uyl-app" class="uyl-app" role="dialog" aria-modal="true" aria-label="Unlock Your Lane" hidden>
+    <!-- 2. ADVENTURE -->
+    <section id="screen-scene" class="screen">
+      <div class="scene-bar">
+        <img class="bar-logo" src="images/site/logo.png" alt="Motorsport Jobs" />
+        <div class="scene-meta"><span class="bar-feature">Unlock your lane</span><span id="scene-code" class="code"></span><span id="scene-title"></span></div>
+        <span id="score-pill" class="pill">0 pts</span>
+        <button id="btn-exit" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="stage">
+        <video id="video" playsinline controls preload="auto"></video>
+        <div id="video-placeholder" class="placeholder"></div>
+        <img id="scene-image" class="scene-image hidden" alt="" />
+        <div id="shutter-flash" class="shutter-flash" aria-hidden="true"></div>
+        <button id="skip-btn" class="skip" hidden>Skip ⏭</button>
+      </div>
+      <div id="choice-overlay" class="choice-panel"></div>
+    </section>
+
+    <!-- 6A1 CHECKPOINT -->
+    <section id="screen-checkpoint" class="screen center">
+      <div class="card narrow">
+        <div class="cp-icon" aria-hidden="true">!</div>
+        <h2>Checkpoint</h2>
+        <p id="checkpoint-text"></p>
+        <button id="btn-retry-checkpoint" class="btn primary">Back to the sponsor request</button>
+        <button id="btn-quit" class="btn ghost">Back to Motorsport Jobs</button>
+      </div>
+    </section>
+
+    <!-- 3. RESULTS -->
+    <section id="screen-results" class="screen">
+      <div class="results-bar">
+        <img class="bar-logo" src="images/site/logo.png" alt="Motorsport Jobs" />
+        <span class="bar-feature">Unlock your lane</span>
+        <button id="btn-close-results" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <!-- score ring: the only thing on screen until it has filled up -->
+      <div class="score-hero">
+        <p class="score-kicker">Your race day score</p>
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#08a300" />
+                <stop offset="100%" stop-color="#6fd34f" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="100" cy="100" r="88" />
+            <circle id="ring-fill" class="ring-fill" cx="100" cy="100" r="88" />
+          </svg>
+          <div class="ring-text" role="status" aria-live="polite">
+            <span id="result-score" class="ring-num">0</span>
+            <span class="ring-max">of <span id="result-max"></span> pts</span>
+          </div>
+        </div>
+        <div id="result-ending-wrap" class="ring-ending">
+          <div id="result-badge" class="badge ring-badge"></div>
+          <p id="result-ending" class="ring-ending-text"></p>
+          <small id="result-retries" class="muted"></small>
+        </div>
+        <button id="scroll-hint" class="scroll-hint" type="button">See your results<span class="scroll-arrow">&darr;</span></button>
       </div>
 
-      <div class="card">
-        <h3>Job listings to explore</h3>
-        <div id="job-list" class="jobs"></div>
+      <div id="results-rest" class="results">
+        <div class="card persona-card">
+          <p class="eyebrow">Your photographer personality</p>
+          <h2 id="persona-name"></h2>
+          <p id="persona-text"></p>
+          <div id="trait-bars" class="traits"></div>
+          <h3>Roles that could suit you</h3>
+          <ul id="persona-roles" class="roles"></ul>
+        </div>
+
+        <div class="jobs-block">
+          <h2 class="section-title">Vacancies for you</h2>
+          <div id="job-list" class="jobs"></div>
+        </div>
+
+        <details class="card">
+          <summary>Your choices</summary>
+          <ol id="path-list" class="path"></ol>
+        </details>
+
+        <div class="actions">
+          <button id="btn-play-again" class="btn primary">Play again</button>
+          <button id="btn-home" class="btn ghost">Back to Motorsport Jobs</button>
+        </div>
       </div>
+    </section>
+  </div>
 
-      <details class="card">
-        <summary>Your choices</summary>
-        <ol id="path-list" class="path"></ol>
-      </details>
-
-      <div class="actions">
-        <button id="btn-play-again" class="btn primary">Play again</button>
-        <button id="btn-home" class="btn ghost">Choose another field</button>
-      </div>
-    </div>
-  </section>
-
-  <script src="js/story.js?v=14"></script>
-  <script src="js/app.js?v=14"></script>
+  <script src="js/story.js?v=15"></script>
+  <script src="js/app.js?v=15"></script>
+  <script src="js/site.js?v=15"></script>
 </body>
 </html>

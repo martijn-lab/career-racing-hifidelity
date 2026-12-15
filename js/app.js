@@ -3,7 +3,11 @@
   const ADVENTURES = { photography: PHOTOGRAPHY };
 
   const $ = (sel) => document.querySelector(sel);
-  const screens = { home: $("#screen-home"), scene: $("#screen-scene"), checkpoint: $("#screen-checkpoint"), results: $("#screen-results") };
+  // The adventure runs in a full-screen layer (#uyl-app) on top of the homepage;
+  // the field choice ("home") is the Unlock Your Lane section on the page itself.
+  const app = $("#uyl-app");
+  const section = $("#unlock-your-lane");
+  const screens = { scene: $("#screen-scene"), checkpoint: $("#screen-checkpoint"), results: $("#screen-results") };
 
   const video = $("#video");
   const placeholder = $("#video-placeholder");
@@ -18,8 +22,29 @@
   function show(name) {
     if (name !== "results") stopScoreRing();
     Object.values(screens).forEach((s) => s.classList.remove("active"));
+    if (name === "home") return closeApp();
+    openApp();
     screens[name].classList.add("active");
-    window.scrollTo(0, 0);
+    app.scrollTop = 0;
+  }
+
+  let lastFocus = null;
+  function openApp() {
+    if (!app.hidden) return;
+    lastFocus = document.activeElement;
+    app.hidden = false;
+    document.body.classList.add("app-open"); // the page behind stops scrolling
+  }
+
+  function closeApp() {
+    clearTimeout(imageTimer);
+    video.pause();
+    video.removeAttribute("src"); video.load();
+    if (app.hidden) return;
+    app.hidden = true;
+    document.body.classList.remove("app-open");
+    section.scrollIntoView({ block: "start" });
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
 
   function freshState() {
@@ -78,7 +103,7 @@
     bgField = fieldId;
     let i = 0;
     showBg(imgs[0]);
-    screens.home.classList.add("has-bg");
+    section.classList.add("has-bg");
     if (imgs.length > 1) {
       bgTimer = setInterval(() => { i = (i + 1) % imgs.length; showBg(imgs[i]); }, SLIDESHOW_SECONDS * 1000);
     }
@@ -89,7 +114,7 @@
     bgTimer = null;
     bgField = null;
     bgLayers.forEach((l) => l.classList.remove("visible"));
-    screens.home.classList.remove("has-bg");
+    section.classList.remove("has-bg");
   }
 
   function renderHome() {
@@ -115,6 +140,10 @@
       grid.appendChild(btn);
     });
     grid.onmouseleave = stopBackground;
+  }
+
+  function goHome() {
+    stopBackground();
     show("home");
   }
 
@@ -275,8 +304,11 @@
     const jobs = [...JOBS].sort((a, b) => (b.traits || []).includes(topTrait) - (a.traits || []).includes(topTrait));
     $("#job-list").innerHTML = jobs.map((j) => `
       <a class="job" href="${j.url}" target="_blank" rel="noopener">
-        <span class="job-title">${j.title}</span>
-        <span class="job-source">${j.source} ↗</span>
+        <h3>${j.title}</h3>
+        <p class="company">${j.company}</p>
+        <p class="meta"><span class="ico-pin">${j.location}</span><span class="ico-clock">${j.date}</span></p>
+        <p class="tags">${j.tags}</p>
+        ${(j.traits || []).includes(topTrait) ? `<span class="job-match">✓ Fits your personality</span>` : ""}
       </a>`).join("");
 
     $("#path-list").innerHTML = state.path.map((p) => {
@@ -309,7 +341,7 @@
     const duration = reduceMotion ? 0 : RING_SECONDS * 1000;
 
     // lock scrolling and hide the rest until the ring is full
-    document.body.classList.add("scroll-locked");
+    app.classList.add("scroll-locked");
     rest.classList.remove("revealed");
     hint.classList.remove("visible");
     badge.classList.remove("visible");
@@ -329,7 +361,7 @@
       badge.classList.add("visible");
       // 2) after a moment, allow scrolling to the rest of the results
       badgeTimer = setTimeout(() => {
-        document.body.classList.remove("scroll-locked");
+        app.classList.remove("scroll-locked");
         rest.classList.add("revealed");
         hint.classList.add("visible");
       }, reduceMotion ? 0 : BADGE_SECONDS * 1000);
@@ -341,7 +373,7 @@
     cancelAnimationFrame(ringFrame);
     clearTimeout(badgeTimer);
     ringFrame = null;
-    document.body.classList.remove("scroll-locked");
+    app.classList.remove("scroll-locked");
   }
 
   /* ---------- wiring ---------- */
@@ -350,10 +382,12 @@
   video.addEventListener("error", () => { if (current && current.video) showPlaceholder(); });
   skipBtn.addEventListener("click", () => { video.pause(); afterVideo(); });
   $("#btn-retry-checkpoint").addEventListener("click", retryFromCheckpoint);
-  $("#btn-quit").addEventListener("click", renderHome);
+  $("#btn-quit").addEventListener("click", goHome);
   $("#btn-play-again").addEventListener("click", () => start("photography"));
-  $("#btn-home").addEventListener("click", renderHome);
-  $("#btn-exit").addEventListener("click", () => { clearTimeout(imageTimer); video.pause(); renderHome(); });
+  $("#btn-home").addEventListener("click", goHome);
+  $("#btn-exit").addEventListener("click", goHome);
+  $("#btn-close-results").addEventListener("click", goHome);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !app.hidden) goHome(); });
 
   preloadImages();
   renderHome();

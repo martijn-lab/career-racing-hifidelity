@@ -1,8 +1,27 @@
 # Unlock Your Lane — Motorsport Careers Adventure (Photography POC)
 
-A "choose your own adventure" web app built on real filmed video. Players pick a field
+A "choose your own adventure" experience built on real filmed video. Players pick a field
 (only **Photography** is unlocked), make choices across a race day, and receive a score,
-a personality profile and job links.
+a personality profile and matching vacancies.
+
+## Web integration concept (motorsportjobs.com)
+
+The prototype is shown **inside a mock-up of the motorsportjobs.com homepage**, as a possible
+partner feature. It is a concept prototype only: the partnership is not finalised and this is
+not an official Motorsport Jobs page (a small "Concept prototype" tag stays on screen).
+
+- The homepage (header, hero, latest jobs, categories, employers, news, footer) is rebuilt from
+  screenshots of the real site, desktop and phone layouts. Images are in `images/site/`, the
+  layout is in `css/site.css`. Links go nowhere and the search does nothing.
+- **Unlock Your Lane** is a new section directly under the hero (plus a "NEW" link in the menu
+  and in the footer). Clicking **Photography** opens the adventure full-screen over the page;
+  ✕, Esc, "Back to Motorsport Jobs" and quitting at the checkpoint return to the section.
+- The adventure and results use the site's green (#08A300), Roboto and Oswald (`fonts/`, both
+  under the Open Font License). The styling is in `css/styles.css`.
+- The vacancies on the results page (`JOBS` in `js/story.js`) are **made-up examples** with
+  fictional employers, linking to motorsportjobs.com. Replace them with real listings if the
+  partnership goes ahead.
+- Keep this mock-up private (don't publish it on a public site), because it imitates a real company's website.
 
 ## Run it
 
@@ -12,7 +31,7 @@ No build step is needed. Serve the folder with any static server:
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. It can be hosted on GitHub Pages, Netlify or any web host as-is.
+Then open http://localhost:8000. Because the page imitates motorsportjobs.com, share it privately (local server, the desktop app, or screen recordings) rather than on a public website.
 
 ## Desktop app (Mac and Windows)
 
@@ -107,6 +126,6 @@ register it in `ADVENTURES` at the top of `js/app.js`.
 ## Browser caching
 
 `index.html` loads the CSS and JS with a version number (for example `styles.css?v=4`). When you change
-`css/styles.css`, `js/story.js` or `js/app.js`, raise that number in `index.html` so browsers
+any file in `css/` or `js/`, raise that number in `index.html` so browsers
 load the new file. If a page ever looks unstyled or out of date, hard-refresh with
 **Cmd + Shift + R** (Mac) or **Ctrl + F5** (Windows).
