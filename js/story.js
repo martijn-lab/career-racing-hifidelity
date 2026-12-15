@@ -25,7 +25,7 @@ const FIELDS = [
 ];
 
 // Seconds each slideshow image stays on screen
-const SLIDESHOW_SECONDS = 3;
+const SLIDESHOW_SECONDS = 2;
 
 /* ---------------------------------------------------------------------
    TRAITS — the personality dimensions that choices add points to.
