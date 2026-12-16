@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Unlock Your Lane | Motorsport Jobs</title>
   <!-- CONCEPT PROTOTYPE: the Unlock Your Lane page, shown as part of a mock-up of motorsportjobs.com. -->
-  <link rel="stylesheet" href="css/site.css?v=20" />
-  <link rel="stylesheet" href="css/styles.css?v=20" />
+  <link rel="stylesheet" href="css/site.css?v=21" />
+  <link rel="stylesheet" href="css/styles.css?v=21" />
 </head>
 <body class="uyl-body">
   <div class="network-bar"></div>
@@ -137,28 +137,24 @@
           <p id="result-ending" class="ring-ending-text"></p>
           <small id="result-retries" class="muted"></small>
         </div>
-        <button id="scroll-hint" class="scroll-hint" type="button">See your results<span class="scroll-arrow">&darr;</span></button>
+        <button id="scroll-hint" class="scroll-hint" type="button">See your journey<span class="scroll-arrow">&darr;</span></button>
       </div>
 
       <div id="results-rest" class="results">
-        <div class="card persona-card">
-          <p class="eyebrow">Your photographer personality</p>
-          <h2 id="persona-name"></h2>
-          <p id="persona-text"></p>
-          <div id="trait-bars" class="traits"></div>
-          <h3>Roles that could suit you</h3>
-          <ul id="persona-roles" class="roles"></ul>
-        </div>
+        <!-- SECTION 2: the journey as a flow chart, top to bottom -->
+        <section class="journey-block" aria-labelledby="journey-title">
+          <h2 id="journey-title" class="section-title">Your journey</h2>
+          <p class="section-sub">The route you took through race day. Tap a choice to see why it earned or cost you points.</p>
+          <ol id="journey" class="journey"></ol>
+        </section>
 
-        <div class="jobs-block">
-          <h2 class="section-title">Vacancies for you</h2>
+        <!-- SECTION 3: the six best-matching vacancies -->
+        <section class="jobs-block" aria-labelledby="jobs-title">
+          <h2 id="jobs-title" class="section-title">Vacancies for you</h2>
+          <p class="section-sub">Picked to match the choices you made on race day.</p>
           <div id="job-list" class="jobs"></div>
-        </div>
-
-        <details class="card">
-          <summary>Your choices</summary>
-          <ol id="path-list" class="path"></ol>
-        </details>
+          <a class="view-all jobs-all" href="https://www.motorsportjobs.com/" target="_blank" rel="noopener">View all vacancies <span aria-hidden="true">&rarr;</span></a>
+        </section>
 
         <div class="actions">
           <button id="btn-play-again" class="btn primary">Play again</button>
@@ -168,7 +164,7 @@
     </section>
   </div>
 
-  <script src="js/story.js?v=20"></script>
-  <script src="js/app.js?v=20"></script>
+  <script src="js/story.js?v=21"></script>
+  <script src="js/app.js?v=21"></script>
 </body>
 </html>

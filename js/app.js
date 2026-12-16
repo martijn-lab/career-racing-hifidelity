@@ -261,7 +261,8 @@
   function choose(sc, c) {
     state.points += c.points || 0;
     Object.entries(c.traits || {}).forEach(([k, v]) => (state.traits[k] = (state.traits[k] || 0) + v));
-    state.path.push({ scene: sc.code, choice: c.label, points: c.points || 0 });
+    // sceneId + index let the journey on the results page show every option of this decision
+    state.path.push({ sceneId: sc.id, index: sc.choices.indexOf(c), scene: sc.code, choice: c.label, points: c.points || 0 });
     goTo(c.next);
   }
 
@@ -289,7 +290,6 @@
     video.pause();
     const ending = ENDINGS[endingKey];
     const max = maxPoints(adventure.start);
-    const pct = max ? Math.round((state.points / max) * 100) : 0;
 
     // Personality = highest trait (ties go to the trait listed first in TRAITS)
     const topTrait = Object.keys(TRAITS).reduce((best, k) => (state.traits[k] > state.traits[best] ? k : best));
@@ -300,36 +300,126 @@
     $("#result-max").textContent = max;
     $("#result-retries").textContent = state.retries ? `Restarted from checkpoint ${state.retries}×` : "";
 
-    $("#persona-name").textContent = persona.name;
-    $("#persona-text").textContent = persona.text;
-    $("#persona-roles").innerHTML = persona.roles.map((r) => `<li>${r}</li>`).join("");
+    renderJourney(ending, persona, topTrait, max);
+    renderJobs();
+
+    show("results");
+    animateScoreRing(state.points, max);
+  }
+
+  /* ---------- section 2: the journey as a flow chart ---------- */
+  const fmtPts = (n) => (n > 0 ? "+" : n < 0 ? "−" : "±") + Math.abs(n);
+  const ptsClass = (n) => (n > 0 ? "gain" : n < 0 ? "loss" : "zero");
+
+  function traitChips(traits) {
+    const list = Object.entries(traits || {}).filter(([, v]) => v > 0);
+    if (!list.length) return `<span class="j-chip none">No skill points</span>`;
+    return list.map(([k, v]) => `<span class="j-chip">+${v} ${TRAITS[k].label}</span>`).join("");
+  }
+
+  function renderJourney(ending, persona, topTrait, max) {
+    let running = 0;
+    const steps = [];
+    state.path.forEach((p, n) => {
+      const sc = adventure.scenes[p.sceneId];
+      running += p.points;
+      const options = sc.choices.map((c, i) => {
+        const chosen = i === p.index;
+        return `
+          <button type="button" class="j-opt${chosen ? " chosen" : ""}" data-step="${n}" data-i="${i}" aria-expanded="false">
+            ${chosen ? `<span class="j-yours">Your choice</span>` : ""}
+            <span class="j-opt-label">${c.label}</span>
+            <span class="j-pts ${ptsClass(c.points || 0)}">${fmtPts(c.points || 0)} pts</span>
+          </button>`;
+      }).join("");
+      steps.push(`
+        <li class="j-step">
+          <div class="j-head">
+            <span class="j-num">${n + 1}</span>
+            <span class="j-name">${sc.step || sc.title}</span>
+            <span class="j-running">${running} pts</span>
+          </div>
+          <p class="j-q">${sc.prompt}</p>
+          <div class="j-options" style="--cols:${sc.choices.length}">${options}</div>
+          <div class="j-detail" id="j-detail-${n}" hidden></div>
+        </li>`);
+      if (p.checkpoint) {
+        steps.push(`
+        <li class="j-step j-checkpoint">
+          <span class="j-cp-icon" aria-hidden="true">↺</span>
+          <div><b>Checkpoint</b><p>The sponsor's moment passed without you, so you went back to the sponsor request.</p></div>
+        </li>`);
+      }
+    });
 
     const maxTrait = Math.max(1, ...Object.values(state.traits));
-    $("#trait-bars").innerHTML = Object.entries(TRAITS).map(([k, t]) => `
-      <div class="trait">
-        <span class="trait-label">${t.label}</span>
-        <span class="trait-track"><span class="trait-fill${k === topTrait ? " top" : ""}" style="width:${(state.traits[k] / maxTrait) * 100}%"></span></span>
-      </div>`).join("");
+    steps.push(`
+      <li class="j-step j-end">
+        <p class="j-end-label">Finish</p>
+        <p class="j-end-badge">${ending.badge}</p>
+        <p class="j-end-score">${state.points} of ${max} pts</p>
+      </li>
+      <li class="j-step j-persona">
+        <p class="eyebrow">Your photographer personality</p>
+        <h3 class="j-persona-name">${persona.name}</h3>
+        <p class="j-persona-text">${persona.text}</p>
+        <div class="traits">${Object.entries(TRAITS).map(([k, t]) => `
+          <div class="trait">
+            <span class="trait-label">${t.label}</span>
+            <span class="trait-track"><span class="trait-fill${k === topTrait ? " top" : ""}" style="width:${(state.traits[k] / maxTrait) * 100}%"></span></span>
+            <span class="trait-val">${state.traits[k]}</span>
+          </div>`).join("")}
+        </div>
+        <p class="j-roles-title">Roles that could suit you</p>
+        <ul class="roles">${persona.roles.map((r) => `<li>${r}</li>`).join("")}</ul>
+      </li>`);
+    $("#journey").innerHTML = steps.join("");
+    // steps appear one after another once the results are revealed
+    $("#journey").querySelectorAll(".j-step").forEach((li, n) => li.style.setProperty("--d", n));
+  }
 
-    const jobs = [...JOBS].sort((a, b) => (b.traits || []).includes(topTrait) - (a.traits || []).includes(topTrait));
-    $("#job-list").innerHTML = jobs.map((j) => `
+  // click a choice in the journey: explain its points and skill points
+  $("#journey").addEventListener("click", (e) => {
+    const btn = e.target.closest(".j-opt");
+    if (!btn) return;
+    const n = +btn.dataset.step, i = +btn.dataset.i;
+    const p = state.path[n];
+    const c = adventure.scenes[p.sceneId].choices[i];
+    const detail = $(`#j-detail-${n}`);
+    const row = btn.parentElement;
+    const wasOpen = btn.getAttribute("aria-expanded") === "true";
+    row.querySelectorAll(".j-opt").forEach((b) => b.setAttribute("aria-expanded", "false"));
+    if (wasOpen) { detail.hidden = true; return; }
+    btn.setAttribute("aria-expanded", "true");
+    const pts = c.points || 0;
+    detail.innerHTML = `
+      <div class="j-detail-head">
+        <span class="j-detail-tag">${i === p.index ? "Your choice" : "Not chosen"}</span>
+        <b>${c.label}</b>
+        <span class="j-pts ${ptsClass(pts)}">${fmtPts(pts)} pts</span>
+      </div>
+      <p>${c.why || ""}</p>
+      <div class="j-chips">${traitChips(c.traits)}</div>`;
+    detail.hidden = false;
+  });
+
+  /* ---------- section 3: the six best-matching vacancies ---------- */
+  function renderJobs() {
+    // a job scores the player's points in the traits it suits; ties keep the order from story.js
+    const scored = JOBS.map((j, order) => ({
+      j, order, score: (j.traits || []).reduce((sum, t) => sum + (state.traits[t] || 0), 0),
+    })).sort((a, b) => b.score - a.score || a.order - b.order).slice(0, 6);
+    $("#job-list").innerHTML = scored.map(({ j }) => {
+      const matches = (j.traits || []).filter((t) => state.traits[t] > 0).map((t) => TRAITS[t].label);
+      return `
       <a class="job" href="${j.url}" target="_blank" rel="noopener">
         <h3>${j.title}</h3>
         <p class="company">${j.company}</p>
         <p class="meta"><span class="ico-pin">${j.location}</span><span class="ico-clock">${j.date}</span></p>
         <p class="tags">${j.tags}</p>
-        ${(j.traits || []).includes(topTrait) ? `<span class="job-match">✓ Fits your personality</span>` : ""}
-      </a>`).join("");
-
-    $("#path-list").innerHTML = state.path.map((p) => {
-      const cls = p.points > 0 ? "gain" : p.points < 0 ? "loss" : "zero";
-      const pts = (p.points > 0 ? "+" : "") + p.points;
-      const note = p.checkpoint ? `<small class="path-note">↺ back to the checkpoint</small>` : "";
-      return `<li><span class="path-choice"><b>${p.scene}</b> ${p.choice}${note}</span><span class="path-pts ${cls}">${pts} pts</span></li>`;
-    }).join("") + `<li class="path-total"><span class="path-choice">Total</span><span class="path-pts">${state.points} pts</span></li>`;
-
-    show("results");
-    animateScoreRing(state.points, max);
+        ${matches.length ? `<p class="job-match">✓ Matches your ${matches.join(" and ")}</p>` : ""}
+      </a>`;
+    }).join("");
   }
 
   /* ---------- score ring animation ---------- */

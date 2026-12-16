@@ -47,7 +47,9 @@ const TRAITS = {
      image    – show a photo instead of a video (put files in /images);
                 imageSeconds sets how long it stays on screen (default 5)
      prompt   – the question shown when the video ends (optional)
-     choices  – buttons; each has `next`, `points` and `traits`
+     step     – short name for the decision, shown in the journey on the results page
+     choices  – buttons; each has `next`, `points`, `traits` and `why`
+                (`why` explains the points in the journey on the results page)
      next     – where to go automatically if there are no choices
      ending   – marks an end scene (see ENDINGS below)
    --------------------------------------------------------------------- */
@@ -57,10 +59,13 @@ const PHOTOGRAPHY = {
     "1": {
       code: "1", title: "Intro",
       video: "videos/1-intro.mp4",
+      step: "Race day starts",
       prompt: "It's race day. Where do you go first?",
       choices: [
-        { label: "Head to the paddock", next: "2A", points: 10, traits: { people: 2 } },
-        { label: "Go along the track",  next: "2B", points: 10, traits: { action: 2 } },
+        { label: "Head to the paddock", next: "2A", points: 10, traits: { people: 2 },
+          why: "A good start either way. The paddock puts you close to the teams, drivers and mechanics: that's where the human stories are." },
+        { label: "Go along the track",  next: "2B", points: 10, traits: { action: 2 },
+          why: "A good start either way. Along the track you're close to the cars at full speed, ideal for action shots." },
       ],
     },
 
@@ -81,20 +86,26 @@ const PHOTOGRAPHY = {
     "3-paddock": {
       code: "3", title: "Camera Settings",
       video: null, // question only (asked at the end of 2A)
+      step: "The light is dropping",
       prompt: "There are clouds forming, making everything darker and darker by the minute. Which setting do you change?",
       choices: [
-        { label: "Change the ISO",           next: "4A-paddock", points: 15, traits: { technical: 3 } },
-        { label: "Change the shutter speed", next: "4B-paddock", points: 5,  traits: { technical: 1 } },
+        { label: "Change the ISO",           next: "4A-paddock", points: 15, traits: { technical: 3 },
+          why: "The right call. A higher ISO makes the sensor more sensitive to light, so you keep a fast shutter speed and sharp shots of moving cars while it gets darker." },
+        { label: "Change the shutter speed", next: "4B-paddock", points: 5,  traits: { technical: 1 },
+          why: "It works, but at a cost. A slower shutter lets in more light, but fast cars and moving people start to blur. Raising the ISO would have kept your shots sharp." },
       ],
     },
     // 3 – camera settings, along the track (2B)
     "3-track": {
       code: "3", title: "Camera Settings",
       video: null, // question only (asked at the end of 2B)
+      step: "The light is dropping",
       prompt: "There are clouds forming, making everything darker and darker by the minute. Which setting do you change?",
       choices: [
-        { label: "Change the ISO",           next: "4A-track", points: 15, traits: { technical: 3 } },
-        { label: "Change the shutter speed", next: "4B-track", points: 5,  traits: { technical: 1 } },
+        { label: "Change the ISO",           next: "4A-track", points: 15, traits: { technical: 3 },
+          why: "The right call. A higher ISO makes the sensor more sensitive to light, so you keep a fast shutter speed and sharp shots of moving cars while it gets darker." },
+        { label: "Change the shutter speed", next: "4B-track", points: 5,  traits: { technical: 1 },
+          why: "It works, but at a cost. A slower shutter lets in more light, but fast cars and moving people start to blur. Raising the ISO would have kept your shots sharp." },
       ],
     },
 
@@ -107,11 +118,15 @@ const PHOTOGRAPHY = {
       code: "5", title: "Sponsor Shot Request",
       video: "videos/5-sponsor-shot-request.mp4",
       checkpoint: true, // the 6A1 ending sends players back here
+      step: "The sponsor's request",
       prompt: "A sponsor has asked you for a high quality shot of their driver, but you hear some nearby commotion. Where do you go?",
       choices: [
-        { label: "Keep exploring the track and see if an opportunity presents itself",       next: "6A", points: -10,  traits: { professional: 0 } },
-        { label: "Observe the nearby commotion",                                             next: "6B", points: 5,  traits: { professional: 1 } },
-        { label: "Stay focused and head to the garage",                                      next: "6C", points: 20, traits: { professional: 3 } },
+        { label: "Keep exploring the track and see if an opportunity presents itself",       next: "6A", points: -10,  traits: { professional: 0 },
+          why: "The sponsor is your client. Wandering off meant missing the moment they asked for, which cost you points and sent you back to the checkpoint." },
+        { label: "Observe the nearby commotion",                                             next: "6B", points: 5,  traits: { professional: 1 },
+          why: "The commotion gave you a newsworthy shot, but the sponsor's brief should have come first, and you missed it." },
+        { label: "Stay focused and head to the garage",                                      next: "6C", points: 20, traits: { professional: 3 },
+          why: "The best choice. You put the client's brief first and delivered the shot the sponsor asked for. Being reliable is what gets photographers hired again." },
       ],
     },
 
@@ -135,10 +150,13 @@ const PHOTOGRAPHY = {
     "6B1": {
       code: "6B1", title: "Split 1: Commotion Shot",
       video: null,
+      step: "After the crash",
       prompt: "You missed the sponsor shot but got a good shot of the crash. What do you do now?",
       choices: [
-        { label: "Call it a day, go home, and perfect the edits",          next: "7A",   points: 5,  traits: { technical: 1 } },
-        { label: "Stay and look for a spontaneous photo",                  next: "6B1B", points: 15, traits: { creative: 3 } },
+        { label: "Call it a day, go home, and perfect the edits",          next: "7A",   points: 5,  traits: { technical: 1 },
+          why: "Careful editing improves the shots you have, but leaving early gave you no chance to make up for the missed sponsor shot." },
+        { label: "Stay and look for a spontaneous photo",                  next: "6B1B", points: 15, traits: { creative: 3 },
+          why: "Staying on showed initiative. You turned a difficult day around with a spontaneous shot nobody else got." },
       ],
     },
     // 6B1B shows the same podium photo as 6C1A
@@ -153,10 +171,13 @@ const PHOTOGRAPHY = {
     "6C1": {
       code: "6C1", title: "Split 2",
       video: null,
+      step: "After the race",
       prompt: "You got the sponsor shot. The race is over, what next?",
       choices: [
-        { label: "Stay and look for a spontaneous photo",                      next: "6C1A", points: 15, traits: { creative: 3, people: 1 } },
-        { label: "Call it a day, go home, and perfect the edits",              next: "7C",   points: 5,  traits: { technical: 1} },
+        { label: "Stay and look for a spontaneous photo",                      next: "6C1A", points: 15, traits: { creative: 3, people: 1 },
+          why: "With the brief done, staying gave you time for a creative shot of the celebrations: the kind of photo that makes a portfolio stand out." },
+        { label: "Call it a day, go home, and perfect the edits",              next: "7C",   points: 5,  traits: { technical: 1 },
+          why: "Polishing your edits is professional, but the moments after a race are often the most emotional. Staying could have earned you an extra shot." },
       ],
     },
     // 6C1A shows a photo instead of a video. imageSeconds = how long it stays on screen.
@@ -217,13 +238,13 @@ const PERSONALITIES = {
 };
 
 /* ---------------------------------------------------------------------
-   JOB LINKS — shown on the results page.
-   `traits` (optional) puts a link first for matching personalities.
-   Replace these search links with real, curated listings when available.
+   VACANCIES — the results page shows the 6 that best match the player.
+   traits – which personality traits the job suits. A job scores the
+            player's points in those traits; the highest scores are shown.
+   EXAMPLE vacancies for the prototype: the employers are made up.
+   Replace with real motorsportjobs.com listings when available.
    --------------------------------------------------------------------- */
 const JOBS = [
-  // EXAMPLE vacancies for the prototype: the employers are made up.
-  // Replace with real motorsportjobs.com listings (title, company, location, date, url) when available.
   { title: "Trackside Motorsport Photographer", company: "Apex Media Agency (example)",
     location: "Zandvoort, Netherlands", date: "14.12.2026",
     tags: "Photography | Trackside | Freelance | Racing",
@@ -244,4 +265,24 @@ const JOBS = [
     location: "Remote / Europe", date: "09.12.2026",
     tags: "Photo Editing | Lightroom | Photoshop | Deadlines",
     url: "https://www.motorsportjobs.com/", traits: ["technical"] },
+  { title: "Team Photographer – Paddock & Garage", company: "Northline Motorsport (example)",
+    location: "Banbury, UK", date: "09.12.2026",
+    tags: "Team Media | Behind the Scenes | Portraits | Travel",
+    url: "https://www.motorsportjobs.com/", traits: ["people", "professional"] },
+  { title: "Brand Content Photographer", company: "Velocity Partners (example)",
+    location: "Amsterdam, Netherlands", date: "08.12.2026",
+    tags: "Brand Content | Sponsors | Campaigns | Photo & Video",
+    url: "https://www.motorsportjobs.com/", traits: ["professional", "creative"] },
+  { title: "Action Photographer – Rally Series", company: "Gravel Stage Media (example)",
+    location: "Ypres, Belgium", date: "08.12.2026",
+    tags: "Rally | On-stage Action | Panning | Outdoor",
+    url: "https://www.motorsportjobs.com/", traits: ["action"] },
+  { title: "Camera & Imaging Technician", company: "Lensworks Broadcast (example)",
+    location: "Zandvoort, Netherlands", date: "07.12.2026",
+    tags: "Camera Systems | Kit Management | Technical Support",
+    url: "https://www.motorsportjobs.com/", traits: ["technical"] },
+  { title: "Social Media Photographer", company: "Formula Student NL (example)",
+    location: "Delft, Netherlands", date: "06.12.2026",
+    tags: "Social Media | Reels | Storytelling | Student Team",
+    url: "https://www.motorsportjobs.com/", traits: ["people", "creative"] },
 ];

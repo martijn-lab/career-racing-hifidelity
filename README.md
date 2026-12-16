@@ -59,9 +59,20 @@ All story content lives in **`js/story.js`**:
 
 - `FIELDS`: the field cards. Set `available: true` to unlock Marketing, PR or Event Management later.
 - `PHOTOGRAPHY.scenes`: each scene's video, question text, choices, points and trait points.
+  Decisions also have a `step` (the short name shown in the journey) and each choice a `why`
+  (the explanation shown when you tap it in the journey).
 - `ENDINGS`: the headline for each ending.
 - `PERSONALITIES`: the profile shown for whichever trait scores highest.
-- `JOBS`: the example vacancies on the results page; swap in real listings.
+- `JOBS`: the example vacancies. The results page shows the 6 whose `traits` best match the
+  skill points the player earned. Swap in real listings.
+
+### The results page
+1. **Score**: the ring fills up, then the ending title and its description appear.
+2. **Journey**: a top-to-bottom flow chart of every decision the player made, with their choice
+   highlighted, the points per choice and a running total. Tapping any option (also the ones
+   not chosen) explains its points and skill points. A checkpoint detour is shown in red. It ends
+   with the result and the photographer personality.
+3. **Vacancies**: the six best-matching vacancies in a 2 × 3 grid.
 
 To add another field later, copy the `PHOTOGRAPHY` object (for example as `MARKETING`) and
 register it in `ADVENTURES` at the top of `js/app.js`.
