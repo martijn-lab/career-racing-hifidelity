@@ -194,6 +194,15 @@
   const shutterFlash = $("#shutter-flash");
   let imageTimer = null;
 
+  // camera click, played together with the flash when a photo is taken
+  const shutterSound = new Audio("sounds/camera-click.mp3");
+  shutterSound.preload = "auto";
+  function playShutter() {
+    shutterSound.currentTime = 0;
+    const p = shutterSound.play();
+    if (p && p.catch) p.catch(() => { /* sound blocked or unavailable: the flash still shows */ });
+  }
+
   function showImage(sc) {
     video.pause();
     video.removeAttribute("src"); video.load();
@@ -203,6 +212,7 @@
       sceneImage.classList.remove("hidden");
       // camera-flash effect, as if the photo has just been taken
       shutterFlash.classList.remove("flash"); void shutterFlash.offsetWidth; shutterFlash.classList.add("flash");
+      playShutter();
       skipBtn.textContent = "Continue ⏭";
       skipBtn.hidden = false;
       imageTimer = setTimeout(afterVideo, (sc.imageSeconds || 5) * 1000);

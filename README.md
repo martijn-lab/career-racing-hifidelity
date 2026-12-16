@@ -61,10 +61,13 @@ All story content lives in **`js/story.js`**:
 - `PHOTOGRAPHY.scenes`: each scene's video, question text, choices, points and trait points.
 - `ENDINGS`: the headline for each ending.
 - `PERSONALITIES`: the profile shown for whichever trait scores highest.
-- `JOBS`: job links. These are currently job-board *searches*; swap in real listings.
+- `JOBS`: the example vacancies on the results page; swap in real listings.
 
 To add another field later, copy the `PHOTOGRAPHY` object (for example as `MARKETING`) and
 register it in `ADVENTURES` at the top of `js/app.js`.
+
+Photo scenes (scenes with an `image`) show a camera flash and play `sounds/camera-click.mp3`.
+Replace that file to change the shutter sound.
 
 ## Browser caching
 
