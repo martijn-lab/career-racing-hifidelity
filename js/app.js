@@ -38,6 +38,7 @@
 
   function closeApp() {
     clearTimeout(imageTimer);
+    stopIntro();
     video.pause();
     video.removeAttribute("src"); video.load();
     if (app.hidden) return;
@@ -170,6 +171,7 @@
     if (!sc) return console.error("Unknown scene", id);
     current = { id, ...sc };
     clearTimeout(imageTimer);
+    stopIntro();
 
     if (sc.checkpoint) state.checkpoint = { id, ...snapshot(state) };
     if (sc.ending === "checkpoint") return showCheckpoint();
@@ -188,14 +190,51 @@
     else { video.removeAttribute("src"); video.load(); video.classList.add("hidden"); afterVideo(); }
   }
 
+  /* Gentle video start: show the first frame in black and white, fade it into colour,
+     then start playing (VIDEO_INTRO_SECONDS in story.js sets the length of the fade). */
+  const INTRO_HOLD_MS = 400; // how long the black-and-white first frame stays before fading
+  let introTimer = null;
+  let introToken = 0;
+
+  function stopIntro() {
+    introToken++;
+    clearTimeout(introTimer);
+    introTimer = null;
+    video.classList.remove("pre");
+  }
+
+  function startPlaying() {
+    const p = video.play();
+    if (p && p.catch) p.catch(() => { /* autoplay blocked — controls let the user start it */ });
+  }
+
   function playVideo(src) {
+    stopIntro();
+    const token = introToken;
+    const fadeMs = (typeof VIDEO_INTRO_SECONDS === "number" ? VIDEO_INTRO_SECONDS : 1.2) * 1000;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     video.classList.remove("hidden");
     skipBtn.textContent = "Skip ⏭";
     skipBtn.hidden = false;
-    video.src = src;
+    if (reduceMotion || fadeMs <= 0) {
+      video.src = src; video.load(); startPlaying();
+      return;
+    }
+    video.style.setProperty("--intro-ms", fadeMs + "ms");
+    video.classList.add("pre"); // black and white, no transition
+    // "#t=0.001" makes iPhones draw the first frame before playing
+    video.src = src + "#t=0.001";
     video.load();
-    const p = video.play();
-    if (p && p.catch) p.catch(() => { /* autoplay blocked — controls let the user start it */ });
+    video.addEventListener("loadeddata", () => {
+      if (token !== introToken) return; // player already moved on
+      introTimer = setTimeout(() => {
+        if (token !== introToken) return;
+        video.classList.remove("pre"); // fades into colour
+        introTimer = setTimeout(() => {
+          if (token === introToken && video.paused) startPlaying();
+        }, fadeMs);
+      }, INTRO_HOLD_MS);
+    }, { once: true });
   }
 
   /* ---------- photo scenes (image instead of video) ---------- */
@@ -245,6 +284,7 @@
 
   function afterVideo() {
     clearTimeout(imageTimer);
+    stopIntro();
     skipBtn.hidden = true;
     const sc = current;
     if (sc.ending) return showResults(sc.ending);

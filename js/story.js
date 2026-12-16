@@ -27,6 +27,10 @@ const FIELDS = [
 // Seconds each slideshow image stays on screen
 const SLIDESHOW_SECONDS = 2;
 
+// Before each video plays, its first frame shows in black and white and fades into colour.
+// This is how many seconds the fade takes (0 = start videos straight away).
+const VIDEO_INTRO_SECONDS = 1.2;
+
 /* ---------------------------------------------------------------------
    TRAITS — the personality dimensions that choices add points to.
    --------------------------------------------------------------------- */
