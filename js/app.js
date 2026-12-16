@@ -64,6 +64,15 @@
     return sc.next ? maxPoints(sc.next, seen) : 0;
   }
 
+  // Most points one skill (trait) can earn on any single route, e.g. Technical Skill = 4
+  function maxTraitPoints(trait, id = adventure.start, seen = new Set()) {
+    const sc = adventure.scenes[id];
+    if (!sc || seen.has(id) || sc.ending) return 0;
+    seen.add(id);
+    if (sc.choices) return Math.max(...sc.choices.map((c) => ((c.traits || {})[trait] || 0) + maxTraitPoints(trait, c.next, new Set(seen))));
+    return sc.next ? maxTraitPoints(trait, sc.next, seen) : 0;
+  }
+
   /* ---------- home ---------- */
   const LOCK_ICON = `<svg class="lane-lock" viewBox="0 0 24 30" aria-hidden="true"><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="2" y="12" width="20" height="17" rx="2" fill="currentColor"/><circle cx="12" cy="19" r="2.2" fill="var(--bg)"/><rect x="11" y="19" width="2" height="5" fill="var(--bg)"/></svg>`;
 
@@ -352,7 +361,8 @@
       }
     });
 
-    const maxTrait = Math.max(1, ...Object.values(state.traits));
+    // each bar is full only at the most points that skill can earn on any route
+    const traitMax = Object.fromEntries(Object.keys(TRAITS).map((k) => [k, Math.max(1, maxTraitPoints(k))]));
     steps.push(`
       <li class="j-step j-end">
         <p class="j-end-label">Finish</p>
@@ -366,8 +376,8 @@
         <div class="traits">${Object.entries(TRAITS).map(([k, t]) => `
           <div class="trait">
             <span class="trait-label">${t.label}</span>
-            <span class="trait-track"><span class="trait-fill${k === topTrait ? " top" : ""}" style="width:${(state.traits[k] / maxTrait) * 100}%"></span></span>
-            <span class="trait-val">${state.traits[k]}</span>
+            <span class="trait-track"><span class="trait-fill${k === topTrait ? " top" : ""}" style="width:${Math.min(100, (state.traits[k] / traitMax[k]) * 100)}%"></span></span>
+            <span class="trait-val">${state.traits[k]}<small> / ${traitMax[k]}</small></span>
           </div>`).join("")}
         </div>
         <p class="j-roles-title">Roles that could suit you</p>
