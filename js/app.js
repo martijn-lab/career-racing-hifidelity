@@ -198,15 +198,25 @@
 
   function stopIntro() {
     introToken++;
+    soundBtn.hidden = true;
     clearTimeout(introTimer);
     introTimer = null;
     video.classList.remove("pre");
   }
 
+  // Videos have no play button. If a browser blocks playback with sound,
+  // play muted instead and offer a "Tap for sound" button.
+  const soundBtn = $("#sound-btn");
   function startPlaying() {
     const p = video.play();
-    if (p && p.catch) p.catch(() => { /* autoplay blocked — controls let the user start it */ });
+    if (!p || !p.catch) return;
+    p.then(() => { if (video.muted) soundBtn.hidden = false; }).catch(() => {
+      if (!video.getAttribute("src")) return; // player already moved on
+      video.muted = true;
+      video.play().then(() => { soundBtn.hidden = false; }).catch(() => showPlaceholder());
+    });
   }
+  soundBtn.addEventListener("click", () => { video.muted = false; soundBtn.hidden = true; });
 
   function playVideo(src) {
     stopIntro();
