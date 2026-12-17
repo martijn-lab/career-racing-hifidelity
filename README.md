@@ -23,7 +23,7 @@ not an official Motorsport Jobs page (a small "Concept prototype" tag stays on s
 - The vacancies on the results page (`JOBS` in `js/story.js`) are **made-up examples** with
   fictional employers, linking to motorsportjobs.com. Replace them with real listings if the
   partnership goes ahead.
-- Keep this mock-up private (don't publish it on a public site), because it imitates a real company's website.
+- Because it imitates a real company's website, share the link only with your group and teachers. Both pages tell search engines not to list them (`noindex`).
 
 ## Run it
 
@@ -33,7 +33,26 @@ No build step is needed. Serve the folder with any static server:
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. Because the page imitates motorsportjobs.com, share it privately (local server or screen recordings) rather than on a public website.
+Then open http://localhost:8000.
+
+## Share a link (GitHub Pages)
+
+GitHub Pages turns this repository into a website, so group members only need a link.
+
+1. On GitHub, open the repository → **Settings** → **Pages** (left menu).
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**, pick **main** and
+   **/ (root)**, then **Save**.
+3. After a minute or two the page shows the link:
+   - Homepage with the Try now button: https://martijn-lab.github.io/career-racing-hifidelity/
+   - Straight to the experience: https://martijn-lab.github.io/career-racing-hifidelity/unlock-your-lane.html
+
+Every push to `main` updates the site automatically (give it a minute, then refresh).
+
+Good to know:
+- For a **private** repository, Pages needs GitHub Pro, which is free for students with the
+  GitHub Student Developer Pack (education.github.com). Otherwise the option is greyed out.
+- The **website is visible to anyone who has the link**, even though the code stays private.
+  It isn't listed in search engines, but don't post the link publicly.
 
 ## Add hover backgrounds (selection screen)
 
